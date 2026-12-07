@@ -1,0 +1,25 @@
+<svg
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Tier-2 Bauhaus Dual-Tone Architectural Mannequin Prism (64x64 grid, 4n integer-aligned) -->
+  <path
+    d="M 20 4 L 32 4 L 32 60 L 20 60 L 12 48 L 8 24 L 8 16 Z"
+    fill="#14B8A6"
+  />
+  <path
+    d="M 32 4 L 44 4 L 56 16 L 56 24 L 52 48 L 44 60 L 32 60 Z"
+    fill="#0F766E"
+  />
+  <path
+    d="M 20 4 L 44 4 L 32 12 Z"
+    fill="#2DD4BF"
+  />
+  <!-- Pure-white 4n pixel-matrix mannequin armature (exact 1:1 pixel blocks at 16/32/64/128/256) -->
+  <path
+    d="M 28 12 H 36 V 16 H 28 Z M 24 16 H 28 V 20 H 24 Z M 36 16 H 40 V 20 H 36 Z M 28 20 H 36 V 24 H 28 Z M 20 28 H 44 V 32 H 36 V 40 H 28 V 32 H 20 Z M 24 44 H 28 V 48 H 24 Z M 36 44 H 40 V 48 H 36 Z M 28 48 H 36 V 52 H 28 Z"
+    fill="#FFFFFF"
+  />
+</svg>

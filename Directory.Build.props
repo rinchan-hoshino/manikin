@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.15.8</Version>
+    <Authors>K-Lab Contributors</Authors>
+    <Company>K-Lab</Company>
+    <Product>Manikin</Product>
+    <Copyright>Copyright (c) 2026 K-Lab Contributors</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/manikin/</PathMap>
+  </PropertyGroup>
+</Project>

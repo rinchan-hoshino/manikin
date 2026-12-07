@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.vpk
+TestResults/
+scripts/extracted_l4d2_bones.json
+.DS_Store
+._*
+dist/

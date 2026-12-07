@@ -1,0 +1,2529 @@
+<Window x:Class="Manikin.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manikin"
+        Width="1440"
+        Height="900"
+        MinWidth="1080"
+        MinHeight="680"
+        Background="{StaticResource CanvasBgBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource StudioFont}"
+        FontSize="{StaticResource FontBody}"
+        xml:lang="zh-CN"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        AllowDrop="True"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="HeaderUpdateAmberStyle" TargetType="Button" BasedOn="{StaticResource AmberUpdateButtonStyle}" />
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{StaticResource CanvasBgBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Flat Top Studio Header -->
+        <Border Grid.Row="0"
+                Background="{StaticResource PanelBgBrush}"
+                BorderBrush="{StaticResource DividerBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Tier-2 Bauhaus Dual-Tone Geometric + 4n White Pixel-Matrix Brand Mark -->
+                    <Viewbox x:Name="HeaderBrandMark"
+                             Width="20"
+                             Height="20"
+                             Margin="0,0,8,0"
+                             VerticalAlignment="Center"
+                             SnapsToDevicePixels="True">
+                        <Canvas Width="64" Height="64">
+                            <Path Fill="#14B8A6" Data="M 20,4 L 32,4 L 32,60 L 20,60 L 12,48 L 8,24 L 8,16 Z" />
+                            <Path Fill="#0F766E" Data="M 32,4 L 44,4 L 56,16 L 56,24 L 52,48 L 44,60 L 32,60 Z" />
+                            <Path Fill="#2DD4BF" Data="M 20,4 L 44,4 L 32,12 Z" />
+                            <Path Fill="#FFFFFF" Data="M 28,12 H 36 V 16 H 28 Z M 24,16 H 28 V 20 H 24 Z M 36,16 H 40 V 20 H 36 Z M 28,20 H 36 V 24 H 28 Z M 20,28 H 44 V 32 H 36 V 40 H 28 V 32 H 20 Z M 24,44 H 28 V 48 H 24 Z M 36,44 H 40 V 48 H 36 Z M 28,48 H 36 V 52 H 28 Z" />
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Manikin"
+                               FontSize="{StaticResource FontHeading}"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentTealBrush}"
+                               VerticalAlignment="Center" />
+                    <Border Background="{StaticResource SubSurfaceBgBrush}"
+                            BorderBrush="{StaticResource BorderBrushMain}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="6,1"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="HeaderVersionBadge"
+                                   Text="v0.15.8"
+                                   FontSize="10.5"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <Border Width="1"
+                            Height="14"
+                            Background="{StaticResource BorderBrushMain}"
+                            Margin="14,0"
+                            VerticalAlignment="Center" />
+                    <TextBlock x:Name="HeaderModelLabel"
+                               Text="未加载模型"
+                               FontSize="{StaticResource FontSmall}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="340" />
+                </StackPanel>
+
+                <StackPanel x:Name="HeaderRightPanel" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="HeaderUpdateButton"
+                            Content="检查更新"
+                            Style="{StaticResource HeaderUpdateNeutralButtonStyle}"
+                            FontSize="11.5"
+                            Padding="10,3"
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            Visibility="Visible"
+                            ToolTip="手动检查并下载 Manikin 最新版本"
+                            Click="HeaderUpdateButton_Click" />
+                    <Button x:Name="PortraitStudioHeaderBtn"
+                            Content="🎨 头像工坊"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            FontSize="{StaticResource FontSmall}"
+                            Padding="8,2"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            ToolTip="打开角色头像工坊：工具内 3D 拍照、背景风格自定义、或本地图片裁切生成全部 4 张 L4D2 VGUI 贴图"
+                            Click="PortraitStudioToggleBtn_Click" />
+                    <Button x:Name="EnvDoctorHeaderBtn"
+                            Content="● 环境检测中"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            FontSize="{StaticResource FontSmall}"
+                            Padding="7,2"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            ToolTip="查看 Unity / VRCSDK3 / L4D2 / 编译器环境体检详情"
+                            Click="EnvDoctorHeaderBtn_Click" />
+                    <TextBlock x:Name="CompilerStatusLabel"
+                               Text="检测 L4D2 编译器中..."
+                               FontSize="{StaticResource FontSmall}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Row 1: Main Split Workspace (Left 3D Viewport / Right ScrollViewer Workbench) -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="540" />
+                <ColumnDefinition Width="436" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column: D3D11 3D Preview Workspace (Zero WPF overlap over HwndHost) -->
+            <Grid Grid.Column="0" Background="{StaticResource CanvasBgBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="32" />
+                </Grid.RowDefinitions>
+
+                <!-- Viewport Top Bar: Camera Mode, Fidelity Toggle, Open VPK & Contextual 3P/1P Controls -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource SubSurfaceBgBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="8,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="PresetFullBodyBtn"
+                                    Content="全身"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    Tag="Active"
+                                    Padding="7,3"
+                                    Margin="0,0,2,0"
+                                    ToolTip="第三人称全身视角"
+                                    Click="PresetFullBody_Click" />
+                            <Button x:Name="PresetFaceBtn"
+                                    Content="面部"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    Padding="7,3"
+                                    Margin="0,0,2,0"
+                                    ToolTip="第三人称面部与肩腋特写"
+                                    Click="PresetFace_Click" />
+                            <Button x:Name="PresetArmsBtn"
+                                    Content="1P"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    Padding="7,3"
+                                    Margin="0,0,4,0"
+                                    ToolTip="切换第一人称手臂与持枪实机预览"
+                                    Click="PresetArms_Click" />
+                            <Button x:Name="ResetCameraBtn"
+                                    Content="复位"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    Padding="6,3"
+                                    ToolTip="重置当前视角镜头"
+                                    Click="ResetCamera_Click" />
+
+                            <Border Width="1"
+                                    Height="14"
+                                    Background="{StaticResource DividerBrush}"
+                                    Margin="6,0"
+                                    VerticalAlignment="Center" />
+
+                            <Button x:Name="OpenVpkBtn"
+                                    Content="打开 VPK…"
+                                    Style="{StaticResource FlatButtonStyle}"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Padding="8,2"
+                                    Margin="0,0,6,0"
+                                    ToolTip="直接打开任意已编译的 L4D2 幸存者 .vpk 检视实机动作、物理与材质"
+                                    Click="OpenVpkBtn_Click" />
+
+                            <Border x:Name="LiveCompileBadge"
+                                    Background="#1B3539"
+                                    BorderBrush="{StaticResource AccentTealBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    Padding="7,2"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed">
+                                <TextBlock x:Name="LiveCompileBadgeText"
+                                           Text="⟳ 正在刷新实机 MDL..."
+                                           FontSize="{StaticResource FontSmall}"
+                                           Foreground="{StaticResource AccentTealBrush}"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- Contextual 3P Controls -->
+                            <StackPanel x:Name="ThirdPersonToolbarPanel"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="PlaybackToggleBtn"
+                                        Content="▶"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Width="24"
+                                        Padding="0"
+                                        Margin="0,0,4,0"
+                                        ToolTip="播放 / 暂停动作预览"
+                                        Click="PlaybackToggleBtn_Click" />
+                                <ComboBox x:Name="PreviewExpressionComboBox"
+                                          Style="{StaticResource FlatComboBoxStyle}"
+                                          DisplayMemberPath="Label"
+                                          Width="84"
+                                          Height="24"
+                                          Padding="6,2,20,2"
+                                          FontSize="{StaticResource FontSmall}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,4,0"
+                                          ToolTip="面部 VTA 表情预演"
+                                          SelectionChanged="PreviewExpressionComboBox_SelectionChanged" />
+                                <Button x:Name="AttachmentsToggleBtn"
+                                        Content="挂点"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Tag="Active"
+                                        Padding="6,3"
+                                        Margin="0,0,2,0"
+                                        ToolTip="显示/隐藏腰部手枪、背部主武器/医疗包与腰间补给挂点"
+                                        Click="AttachmentsToggleBtn_Click" />
+                                <Button x:Name="AnimInspectorToggleBtn"
+                                        Content="动作库"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Tag="Active"
+                                        Padding="6,3"
+                                        ToolTip="展开 / 收起下方 900+ 官方动作序列检视面板"
+                                        Click="AnimInspectorToggleBtn_Click" />
+                            </StackPanel>
+
+                            <!-- Contextual 1P Controls -->
+                            <StackPanel x:Name="FirstPersonToolbarPanel"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center"
+                                        Visibility="Collapsed">
+                                <ComboBox x:Name="Preview1PWeaponComboBox"
+                                          Style="{StaticResource FlatComboBoxStyle}"
+                                          DisplayMemberPath="Label"
+                                          Width="84"
+                                          Height="24"
+                                          Padding="6,2,20,2"
+                                          FontSize="{StaticResource FontSmall}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,4,0"
+                                          ToolTip="第一人称手持武器"
+                                          SelectionChanged="Preview1PWeaponComboBox_SelectionChanged" />
+                                <ComboBox x:Name="Preview1PActionComboBox"
+                                          Style="{StaticResource FlatComboBoxStyle}"
+                                          DisplayMemberPath="Label"
+                                          Width="78"
+                                          Height="24"
+                                          Padding="6,2,20,2"
+                                          FontSize="{StaticResource FontSmall}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,4,0"
+                                          ToolTip="第一人称持枪动作"
+                                          SelectionChanged="Preview1PActionComboBox_SelectionChanged" />
+                                <Button x:Name="PlaybackToggle1PBtn"
+                                        Content="⏸"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Width="24"
+                                        Padding="0"
+                                        Margin="0,0,4,0"
+                                        ToolTip="播放 / 暂停第一人称动画"
+                                        Click="PlaybackToggleBtn_Click" />
+                                <Button x:Name="Game1PCameraToggleBtn"
+                                        Content="实机视角"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Tag="Active"
+                                        Padding="6,3"
+                                        ToolTip="切换 L4D2 实机 51° 视野 / 自由环视检查袖口与上臂封盖"
+                                        Click="Game1PCameraToggleBtn_Click" />
+                            </StackPanel>
+
+                            <Border Width="1"
+                                    Height="14"
+                                    Background="{StaticResource DividerBrush}"
+                                    Margin="6,0"
+                                    VerticalAlignment="Center" />
+                            <ComboBox x:Name="PreviewLightingComboBox"
+                                      Style="{StaticResource FlatComboBoxStyle}"
+                                      DisplayMemberPath="Label"
+                                      Width="90"
+                                      Height="24"
+                                      Padding="6,2,20,2"
+                                      FontSize="{StaticResource FontSmall}"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,4,0"
+                                      ToolTip="预览光照环境"
+                                      SelectionChanged="PreviewLightingComboBox_SelectionChanged" />
+                            <Button x:Name="DebugOverlaysToggleBtn"
+                                    Content="辅助框"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    Padding="6,3"
+                                    ToolTip="显示/隐藏 72 寸碰撞盒、参考骨骼、武器轴与飘骨锥体"
+                                    Click="DebugOverlaysToggleBtn_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Viewport Center: D3D11 HwndHost (or Offscreen Bitmap in verify-ui mode) -->
+                <Grid x:Name="ViewportSlot"
+                      Grid.Row="1"
+                      Background="{StaticResource CanvasBgBrush}"
+                      ClipToBounds="True">
+                    <Image x:Name="OffscreenViewportImage"
+                           Stretch="Fill"
+                           Visibility="Collapsed"
+                           SnapsToDevicePixels="True" />
+                </Grid>
+
+                <!-- Compact Dark-Studio Animation & Pose Inspector Panel (Zero HwndHost overlap) -->
+                <Border x:Name="AnimationInspectorPanel"
+                        Grid.Row="2"
+                        Background="{StaticResource PanelBgBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="10,7,10,7">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="396" />
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left Sub-Column: 12 Curated Preset Pills (3x4 UniformGrid) + Playback Scrubber + MoveYaw/BodyPitch -->
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <Grid Margin="0,0,0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="AnimCatalogTitleText"
+                                           Grid.Column="0"
+                                           Text="动作库 (0)"
+                                           FontSize="{StaticResource FontSmall}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                           Typography.NumeralAlignment="Tabular"
+                                           VerticalAlignment="Center" />
+                                <CheckBox x:Name="AutoEquipWeaponCheckBox"
+                                          Grid.Column="1"
+                                          Content="自动持枪预览"
+                                          Style="{StaticResource FlatCheckBoxStyle}"
+                                          FontSize="11"
+                                          IsChecked="True"
+                                          VerticalAlignment="Center"
+                                          Click="AutoEquipWeaponCheckBox_Click" />
+                            </Grid>
+
+                            <!-- 12 Curated Quick-Preset Pills (clean 3x4 grid, generous horizontal room at 100%-150% DPI) -->
+                            <ItemsControl x:Name="CuratedPresetsItemsControl" Margin="0,0,-4,4">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="4" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding DisplayName}"
+                                                Tag="{Binding}"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="6,3"
+                                                Margin="0,0,4,4"
+                                                HorizontalAlignment="Stretch"
+                                                Click="CuratedPresetPill_Click" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Playback Bar: Play/Pause, Speed Chips, Frame Scrubber & Readout -->
+                            <Grid Margin="0,0,0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="AnimPlayPauseBtn"
+                                        Grid.Column="0"
+                                        Content="▶"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        FontSize="11"
+                                        Width="26"
+                                        Height="22"
+                                        Padding="0"
+                                        Margin="0,0,5,0"
+                                        ToolTip="播放 / 暂停当前动作序列"
+                                        Click="PlaybackToggleBtn_Click" />
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,6,0" VerticalAlignment="Center">
+                                    <Button x:Name="Speed01Btn" Content="0.1x" CommandParameter="0.1" Style="{StaticResource ToolbarButtonStyle}" FontSize="10.5" Padding="4,1" Margin="0,0,1,0" Click="PlaybackSpeedBtn_Click" />
+                                    <Button x:Name="Speed025Btn" Content="0.25x" CommandParameter="0.25" Style="{StaticResource ToolbarButtonStyle}" FontSize="10.5" Padding="4,1" Margin="0,0,1,0" Click="PlaybackSpeedBtn_Click" />
+                                    <Button x:Name="Speed05Btn" Content="0.5x" CommandParameter="0.5" Style="{StaticResource ToolbarButtonStyle}" FontSize="10.5" Padding="4,1" Margin="0,0,1,0" Click="PlaybackSpeedBtn_Click" />
+                                    <Button x:Name="Speed10Btn" Content="1x" CommandParameter="1.0" Tag="Active" Style="{StaticResource ToolbarButtonStyle}" FontSize="10.5" Padding="4,1" Click="PlaybackSpeedBtn_Click" />
+                                </StackPanel>
+
+                                <Slider x:Name="FrameScrubberSlider"
+                                        Grid.Column="2"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="0"
+                                        Maximum="1"
+                                        Value="0"
+                                        SmallChange="1"
+                                        LargeChange="5"
+                                        VerticalAlignment="Center"
+                                        ValueChanged="FrameScrubberSlider_ValueChanged" />
+
+                                <TextBlock x:Name="FrameReadoutText"
+                                           Grid.Column="3"
+                                           Text="帧 0 / 1"
+                                           FontSize="11"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           Typography.NumeralAlignment="Tabular"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0,0,0"
+                                           MinWidth="54"
+                                           TextAlignment="Right" />
+                            </Grid>
+
+                            <!-- Pose Parameters: move_yaw (-180..+180) & body_pitch (-90..+90) + Reset -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="34" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="移动方向" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <Slider x:Name="MoveYawSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="-180" Maximum="180" Value="0"
+                                        SmallChange="5" LargeChange="45"
+                                        VerticalAlignment="Center"
+                                        ToolTip="move_yaw 8向移动混合角度 (-180° ~ +180°)"
+                                        ValueChanged="PoseParamSlider_ValueChanged" />
+                                <TextBlock x:Name="MoveYawValueText" Grid.Column="2" Text="0°" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" TextAlignment="Right" Margin="2,0,6,0" />
+
+                                <TextBlock Grid.Column="3" Text="俯仰" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <Slider x:Name="BodyPitchSlider"
+                                        Grid.Column="4"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="-90" Maximum="90" Value="0"
+                                        SmallChange="5" LargeChange="15"
+                                        VerticalAlignment="Center"
+                                        ToolTip="body_pitch 瞄准上下俯仰 (-90° ~ +90°)"
+                                        ValueChanged="PoseParamSlider_ValueChanged" />
+                                <TextBlock x:Name="BodyPitchValueText" Grid.Column="5" Text="0°" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" TextAlignment="Right" Margin="2,0,5,0" />
+
+                                <Button x:Name="ResetPoseParamsBtn"
+                                        Grid.Column="6"
+                                        Content="归零"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        FontSize="11"
+                                        Padding="6,1"
+                                        ToolTip="重置移动方向与俯仰角为 0°"
+                                        Click="ResetPoseParamsBtn_Click" />
+                            </Grid>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Background="{StaticResource DividerBrush}" />
+
+                        <!-- Right Sub-Column: Search + Category Chips + Virtualized Sequence ListBox -->
+                        <Grid Grid.Column="2" Margin="10,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Search Box -->
+                            <Grid Grid.Row="0" Margin="0,0,0,5">
+                                <TextBox x:Name="SequenceSearchTextBox"
+                                         Style="{StaticResource FlatTextBoxStyle}"
+                                         FontSize="11.5"
+                                         Padding="7,3"
+                                         TextChanged="SequenceSearchTextBox_TextChanged" />
+                                <TextBlock x:Name="SequenceSearchHintText"
+                                           Text="搜索 900+ 动作名称 / Activity…"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="8,0,0,0"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False" />
+                            </Grid>
+
+                            <!-- Category Chips (multi-row WrapPanel so all 11 categories stay visible without clipping) -->
+                            <ItemsControl x:Name="SequenceCategoriesItemsControl"
+                                          Grid.Row="1"
+                                          Margin="0,0,0,3">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding}"
+                                                Tag="{Binding}"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="7,2"
+                                                Margin="0,0,4,3"
+                                                Click="SequenceCategoryChip_Click" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Virtualized Sequence ListBox -->
+                            <ListBox x:Name="SequenceListBox"
+                                     Grid.Row="2"
+                                     MinHeight="82"
+                                     Height="92"
+                                     Background="{StaticResource SubSurfaceBgBrush}"
+                                     BorderBrush="{StaticResource DividerBrush}"
+                                     BorderThickness="1"
+                                     Foreground="{StaticResource TextPrimaryBrush}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     VirtualizingPanel.IsVirtualizing="True"
+                                     VirtualizingPanel.VirtualizationMode="Recycling"
+                                     SelectionChanged="SequenceListBox_SelectionChanged">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Padding" Value="6,2" />
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource AccentBlueSurfaceBrush}" />
+                                                <Setter Property="Foreground" Value="{StaticResource AccentTealBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource ControlHoverBrush}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding Name}"
+                                                       FontSize="11.5"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                                                <TextBlock Text="{Binding Category}"
+                                                           FontSize="10.5"
+                                                           Foreground="{StaticResource TextMutedBrush}"
+                                                           Margin="0,0,6,0" />
+                                                <TextBlock Text="{Binding FrameCount, StringFormat={}{0}f}"
+                                                           FontSize="10.5"
+                                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                                           Typography.NumeralAlignment="Tabular"
+                                                           MinWidth="26"
+                                                           TextAlignment="Right" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Collapsible Bottom Diagnostics & Logs Drawer (Zero HwndHost overlap, flat studio geometry) -->
+                <Border x:Name="DiagnosticsDrawerPanel"
+                        Grid.Row="3"
+                        Background="{StaticResource PanelBgBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
+                        BorderThickness="0,1,0,0"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="138" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Drawer Header: 3 Flat Tabs + Copy/Export/Collapse -->
+                        <Border Grid.Row="0"
+                                Background="{StaticResource SubSurfaceBgBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="0,0,0,1"
+                                Padding="8,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="DiagTabPreflightBtn"
+                                            Content="预检自检 (0)"
+                                            Tag="Active"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11.5"
+                                            Padding="8,2"
+                                            Margin="0,0,4,0"
+                                            Click="DiagTabPreflightBtn_Click" />
+                                    <Button x:Name="DiagTabEnvBtn"
+                                            Content="环境体检 (0)"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11.5"
+                                            Padding="8,2"
+                                            Margin="0,0,4,0"
+                                            Click="DiagTabEnvBtn_Click" />
+                                    <Button x:Name="DiagTabLogsBtn"
+                                            Content="编译日志 (0)"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11.5"
+                                            Padding="8,2"
+                                            Click="DiagTabLogsBtn_Click" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="DiagRefreshBtn"
+                                            Content="重检"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11"
+                                            Padding="6,2"
+                                            Margin="0,0,4,0"
+                                            ToolTip="重新执行环境体检与当前角色预检自检"
+                                            Click="DiagRefreshBtn_Click" />
+                                    <Button x:Name="DiagCopySummaryBtn"
+                                            Content="复制摘要"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11"
+                                            Padding="6,2"
+                                            Margin="0,0,4,0"
+                                            ToolTip="复制脱敏后的预检与环境诊断摘要到剪贴板"
+                                            Click="DiagCopySummaryBtn_Click" />
+                                    <Button x:Name="DiagExportBundleBtn"
+                                            Content="导出诊断包"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11"
+                                            Padding="6,2"
+                                            Margin="0,0,4,0"
+                                            ToolTip="导出脱敏后的诊断报告与编译日志 .txt 文件"
+                                            Click="DiagExportBundleBtn_Click" />
+                                    <Button x:Name="DiagCloseBtn"
+                                            Content="收起"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11"
+                                            Padding="6,2"
+                                            Click="DiagCloseBtn_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Tab 0: Pre-Flight Diagnostics -->
+                        <Grid x:Name="DiagPreflightTab" Grid.Row="1" Margin="8,6">
+                            <ListBox x:Name="DiagPreflightListBox"
+                                     Background="{StaticResource SubSurfaceBgBrush}"
+                                     BorderBrush="{StaticResource DividerBrush}"
+                                     BorderThickness="1"
+                                     Foreground="{StaticResource TextPrimaryBrush}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Padding" Value="8,5" />
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource ControlBgBrush}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="16" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding SeverityGlyph}"
+                                                       FontSize="11"
+                                                       VerticalAlignment="Top"
+                                                       Margin="0,2,0,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource StatusOkBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding SeverityTag}" Value="WARN">
+                                                                <Setter Property="Foreground" Value="{StaticResource StatusWarnBrush}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding SeverityTag}" Value="ERROR">
+                                                                <Setter Property="Foreground" Value="{StaticResource StatusDangerBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <StackPanel Grid.Column="1" Margin="2,0,8,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding CategoryLabel}"
+                                                               FontSize="10.5"
+                                                               Foreground="{StaticResource AccentTealBrush}"
+                                                               Margin="0,0,6,0"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Title}"
+                                                               FontSize="11.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding SummaryLine}"
+                                                           FontSize="11"
+                                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Margin="0,1,0,0" />
+                                            </StackPanel>
+                                            <Button Grid.Column="2"
+                                                    Content="{Binding FocusActionLabel}"
+                                                    Tag="{Binding}"
+                                                    FontSize="10.5"
+                                                    Padding="7,2"
+                                                    VerticalAlignment="Center"
+                                                    Click="DiagFocusActionBtn_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasFocusAction}" Value="False">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock x:Name="DiagPreflightEmptyText"
+                                       Text="加载模型后将自动执行 6 类进游戏前预检自检（128 骨上限、1P 视野遮挡、材质透明通道、动骨约束、L4D2 槽位冲突等）。"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False" />
+                        </Grid>
+
+                        <!-- Tab 1: Environment Doctor -->
+                        <Grid x:Name="DiagEnvTab" Grid.Row="1" Margin="8,6" Visibility="Collapsed">
+                            <ListBox x:Name="DiagEnvListBox"
+                                     Background="{StaticResource SubSurfaceBgBrush}"
+                                     BorderBrush="{StaticResource DividerBrush}"
+                                     BorderThickness="1"
+                                     Foreground="{StaticResource TextPrimaryBrush}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Padding" Value="8,4" />
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource ControlBgBrush}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ToolTip="{Binding Detail}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="16" />
+                                                <ColumnDefinition Width="156" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding StatusGlyph}"
+                                                       FontSize="11"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource StatusOkBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding StatusTag}" Value="WARN">
+                                                                <Setter Property="Foreground" Value="{StaticResource StatusWarnBrush}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StatusTag}" Value="ERROR">
+                                                                <Setter Property="Foreground" Value="{StaticResource StatusDangerBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Title}"
+                                                       FontSize="11.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="2,0,8,0" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding Summary}"
+                                                       FontSize="11"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,0,8,0" />
+                                            <Button Grid.Column="3"
+                                                    Content="{Binding ActionLabel}"
+                                                    Tag="{Binding}"
+                                                    FontSize="10.5"
+                                                    Padding="7,2"
+                                                    VerticalAlignment="Center"
+                                                    Click="EnvDoctorActionBtn_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasAction}" Value="False">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+
+                        <!-- Tab 2: Pipeline & Compiler Logs -->
+                        <Grid x:Name="DiagLogsTab" Grid.Row="1" Margin="8,6" Visibility="Collapsed">
+                            <TextBox x:Name="DiagLogsTextBox"
+                                     Background="{StaticResource SubSurfaceBgBrush}"
+                                     BorderBrush="{StaticResource DividerBrush}"
+                                     BorderThickness="1"
+                                     Foreground="{StaticResource TextSecondaryBrush}"
+                                     FontFamily="Consolas, DengXian"
+                                     FontSize="11"
+                                     Padding="8,5"
+                                     IsReadOnly="True"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Disabled"
+                                     Text="暂无编译或预处理日志。" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Collapsible Bottom Portrait Studio Drawer (3D Photo Capture / Local Image + Custom Background + Live 4-Slot L4D2 VGUI Preview) -->
+                <Border x:Name="PortraitStudioPanel"
+                        Grid.Row="3"
+                        Background="{StaticResource PanelBgBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
+                        BorderThickness="0,1,0,0"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Studio Header: Title, Source Mode Tabs, Reset & Close -->
+                        <Border Grid.Row="0"
+                                Background="{StaticResource SubSurfaceBgBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="0,0,0,1"
+                                Padding="10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Text="角色头像工坊"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource AccentTealBrush}"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock x:Name="PortraitStudioSourceBadge"
+                                               Text=" · 自动默认拍照"
+                                               FontSize="11"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PortraitMode3DBtn"
+                                            Content="3D 实时取景拍照"
+                                            Tag="Active"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11.5"
+                                            Padding="9,2"
+                                            Margin="0,0,4,0"
+                                            Click="PortraitMode3DBtn_Click" />
+                                    <Button x:Name="PortraitModeLocalBtn"
+                                            Content="选择本地图片"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11.5"
+                                            Padding="9,2"
+                                            Click="PortraitModeLocalBtn_Click" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PortraitResetAutoBtn"
+                                            Content="恢复自动默认拍照"
+                                            Style="{StaticResource FlatButtonStyle}"
+                                            FontSize="11"
+                                            Padding="8,2"
+                                            Margin="0,0,6,0"
+                                            ToolTip="清除自定义拍照/本地图片与背景设置，恢复为 BindPose 自动居中头像"
+                                            Click="PortraitResetAutoBtn_Click" />
+                                    <Button x:Name="PortraitCloseBtn"
+                                            Content="收起 ▾"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="11"
+                                            Padding="7,2"
+                                            Click="PortraitCloseBtn_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Studio Body: Left Controls / Right Live 4-Slot L4D2 VGUI Preview Strip -->
+                        <Grid Grid.Row="1" Margin="10,8,10,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="430" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left Controls Column -->
+                            <StackPanel Grid.Column="0">
+                                <!-- Source Mode 1: 3D Studio Photo Controls -->
+                                <StackPanel x:Name="Portrait3DControlsPanel" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Text="机位预设"
+                                                   Style="{StaticResource FieldLabelStyle}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,8,0" />
+                                        <Button x:Name="PortraitPresetBustBtn"
+                                                Content="标准半身头像"
+                                                Tag="Active"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="11"
+                                                Padding="7,2"
+                                                Margin="0,0,4,0"
+                                                Click="PortraitFramingPresetBtn_Click" />
+                                        <Button x:Name="PortraitPresetCloseUpBtn"
+                                                Content="大头特写"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="11"
+                                                Padding="7,2"
+                                                Margin="0,0,4,0"
+                                                Click="PortraitFramingPresetBtn_Click" />
+                                        <Button x:Name="PortraitPresetThreeQuarterBtn"
+                                                Content="微侧 3/4 肖像"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="11"
+                                                Padding="7,2"
+                                                Margin="0,0,4,0"
+                                                Click="PortraitFramingPresetBtn_Click" />
+                                        <Button x:Name="PortraitPresetViewportBtn"
+                                                Content="当前视口角度"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="11"
+                                                Padding="7,2"
+                                                Click="PortraitFramingPresetBtn_Click" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="PortraitCaptureMainBtn"
+                                                Content="📸 拍下当前视角设为头像"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                FontSize="11.5"
+                                                Padding="11,4"
+                                                Margin="0,0,6,0"
+                                                ToolTip="使用上方 D3D11 渲染器以 512×512 超采样拍下当前角色作为主头像"
+                                                Click="PortraitCaptureMainBtn_Click" />
+                                        <Button x:Name="PortraitCaptureIncapBtn"
+                                                Content="单独拍倒地头像"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="11"
+                                                Padding="8,4"
+                                                Margin="0,0,10,0"
+                                                ToolTip="仅替换倒地求救图标 (s_panel_*_incap) 的角色肖像，可配合痛苦/闭眼表情拍摄"
+                                                Click="PortraitCaptureIncapBtn_Click" />
+                                        <CheckBox x:Name="PortraitIncludePoseCheck"
+                                                  Content="保留当前表情与姿态"
+                                                  IsChecked="True"
+                                                  FontSize="11"
+                                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                                  VerticalAlignment="Center"
+                                                  Checked="PortraitOptionChanged"
+                                                  Unchecked="PortraitOptionChanged" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Source Mode 2: Local Image Picker Controls -->
+                                <StackPanel x:Name="PortraitLocalControlsPanel" Visibility="Collapsed" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <Button x:Name="PortraitPickLocalMainBtn"
+                                                Content="📂 选择本地图片 (PNG/JPG/WebP)"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                FontSize="11.5"
+                                                Padding="10,4"
+                                                Margin="0,0,6,0"
+                                                Click="PortraitPickLocalMainBtn_Click" />
+                                        <Button x:Name="PortraitPickLocalIncapBtn"
+                                                Content="单独选倒地图片"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="11"
+                                                Padding="8,4"
+                                                Margin="0,0,8,0"
+                                                Click="PortraitPickLocalIncapBtn_Click" />
+                                        <TextBlock x:Name="PortraitLocalFileLabel"
+                                                   Text="未选择本地图片"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxWidth="180" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Shared Background Customization Row -->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7" VerticalAlignment="Center">
+                                    <TextBlock Text="背景设置"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0" />
+                                    <Button x:Name="PortraitBgColdSteelBtn" Content="冷钢" Tag="Active" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,3,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Button x:Name="PortraitBgWarmAmberBtn" Content="暖琥珀" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,3,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Button x:Name="PortraitBgDeepTealBtn" Content="深青夜雾" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,3,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Button x:Name="PortraitBgCrimsonBtn" Content="绯红警戒" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,3,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Button x:Name="PortraitBgSolidBtn" Content="纯色" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,3,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Button x:Name="PortraitBgTransparentBtn" Content="透明底" Style="{StaticResource ToolbarButtonStyle}" FontSize="11" Padding="7,2" Margin="0,0,6,0" Click="PortraitBgPresetBtn_Click" />
+                                    <Border x:Name="PortraitHexSwatch"
+                                            Width="16" Height="16"
+                                            CornerRadius="2"
+                                            Background="#1E293B"
+                                            BorderBrush="{StaticResource BorderBrushMain}"
+                                            BorderThickness="1"
+                                            Margin="0,0,4,0"
+                                            VerticalAlignment="Center" />
+                                    <TextBox x:Name="PortraitHexTextBox"
+                                             Text="#1E293B"
+                                             Width="66"
+                                             Height="22"
+                                             FontSize="11"
+                                             FontFamily="Consolas"
+                                             Padding="4,1"
+                                             Background="{StaticResource ControlBgBrush}"
+                                             Foreground="{StaticResource TextPrimaryBrush}"
+                                             BorderBrush="{StaticResource BorderBrushMain}"
+                                             VerticalContentAlignment="Center"
+                                             TextChanged="PortraitHexTextBox_TextChanged" />
+                                </StackPanel>
+
+                                <!-- Framing Sliders (Zoom / Pan X / Pan Y) + Incap Tint Toggle -->
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <Grid>
+                                            <TextBlock Text="缩放" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <TextBlock x:Name="PortraitZoomValueText" Text="1.00×" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <Slider x:Name="PortraitZoomSlider" Minimum="0.50" Maximum="2.60" Value="1.00" SmallChange="0.05" LargeChange="0.20" ValueChanged="PortraitTransformSlider_ValueChanged" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <Grid>
+                                            <TextBlock Text="水平 X" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <TextBlock x:Name="PortraitPanXValueText" Text="0%" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <Slider x:Name="PortraitPanXSlider" Minimum="-0.80" Maximum="0.80" Value="0.00" SmallChange="0.02" LargeChange="0.10" ValueChanged="PortraitTransformSlider_ValueChanged" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="4">
+                                        <Grid>
+                                            <TextBlock Text="垂直 Y" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <TextBlock x:Name="PortraitPanYValueText" Text="0%" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <Slider x:Name="PortraitPanYSlider" Minimum="-0.80" Maximum="0.80" Value="0.00" SmallChange="0.02" LargeChange="0.10" ValueChanged="PortraitTransformSlider_ValueChanged" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox x:Name="PortraitIncapTintCheck"
+                                              Content="倒地头像自动套用 L4D2 绯红受伤色调"
+                                              IsChecked="True"
+                                              FontSize="11"
+                                              Foreground="{StaticResource TextSecondaryBrush}"
+                                              VerticalAlignment="Center"
+                                              Checked="PortraitOptionChanged"
+                                              Unchecked="PortraitOptionChanged" />
+                                    <Button x:Name="PortraitClearIncapBtn"
+                                            Content="清除单独倒地图"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            FontSize="10.5"
+                                            Padding="6,1"
+                                            Margin="10,0,0,0"
+                                            Visibility="Collapsed"
+                                            Click="PortraitClearIncapBtn_Click" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Right Column: Live 4-Slot L4D2 VGUI Preview Strip (True Aspect Ratios, Zero Stretching) -->
+                            <Border Grid.Column="2"
+                                    Background="{StaticResource SubSurfaceBgBrush}"
+                                    BorderBrush="{StaticResource DividerBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="3"
+                                    Padding="8,6">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,6">
+                                        <TextBlock Text="L4D2 VGUI 四槽实时成品预览"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                                        <TextBlock Text="打包直出 4 张 VTF"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource AccentTealBrush}"
+                                                   HorizontalAlignment="Right" />
+                                    </Grid>
+
+                                    <UniformGrid Columns="2" Rows="1" Margin="0,0,0,6">
+                                        <!-- Slot 1: 128x128 Standing HUD Panel -->
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <Border Width="64" Height="64"
+                                                    Background="#0D1117"
+                                                    BorderBrush="{StaticResource BorderBrushMain}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Center">
+                                                <Image x:Name="PortraitSlotPanelImg"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                            <TextBlock Text="局内状态 (128×128)"
+                                                       FontSize="10"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,3,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Slot 2: 256x128 Incap 2:1 Card -->
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <Border Width="128" Height="64"
+                                                    Background="#0D1117"
+                                                    BorderBrush="{StaticResource BorderBrushMain}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Center">
+                                                <Image x:Name="PortraitSlotIncapImg"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                            <TextBlock Text="倒地求救 (256×128)"
+                                                       FontSize="10"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,3,0,0" />
+                                        </StackPanel>
+                                    </UniformGrid>
+
+                                    <UniformGrid Columns="2" Rows="1">
+                                        <!-- Slot 3: 256x256 Lobby Card -->
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <Border Width="72" Height="72"
+                                                    Background="#0D1117"
+                                                    BorderBrush="{StaticResource BorderBrushMain}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Center">
+                                                <Image x:Name="PortraitSlotLobbyImg"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                            <TextBlock Text="大厅准备 (256×256)"
+                                                       FontSize="10"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,3,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Slot 4: 256x256 Select Portrait -->
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <Border Width="72" Height="72"
+                                                    Background="#0D1117"
+                                                    BorderBrush="{StaticResource BorderBrushMain}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Center">
+                                                <Image x:Name="PortraitSlotSelectImg"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                            <TextBlock Text="选人肖像 (256×256)"
+                                                       FontSize="10"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,3,0,0" />
+                                        </StackPanel>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Viewport Bottom Bar: Flat Model Telemetry, 128-Bone Safety & Diagnostics Toggle -->
+                <Border Grid.Row="4"
+                        Background="{StaticResource SubSurfaceBgBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="12,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="顶点" Style="{StaticResource FieldLabelStyle}" Margin="0,0,5,0" />
+                            <TextBlock x:Name="TelemetryVerticesText" Text="0" Style="{StaticResource ValueReadoutStyle}" Margin="0,0,16,0" />
+
+                            <TextBlock Text="三角面" Style="{StaticResource FieldLabelStyle}" Margin="0,0,5,0" />
+                            <TextBlock x:Name="TelemetryTrianglesText" Text="0" Style="{StaticResource ValueReadoutStyle}" Margin="0,0,16,0" />
+
+                            <TextBlock Text="骨骼" Style="{StaticResource FieldLabelStyle}" Margin="0,0,5,0" />
+                            <TextBlock x:Name="TelemetryBonesText" Text="0 / 128" Style="{StaticResource ValueReadoutStyle}" Margin="0,0,8,0" />
+                            <TextBlock x:Name="TelemetryBoneSafetyText"
+                                       Text="安全上限 128"
+                                       FontSize="{StaticResource FontSmall}"
+                                       Foreground="{StaticResource StatusOkBrush}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="L4N 开关" Style="{StaticResource FieldLabelStyle}" Margin="0,0,5,0" />
+                            <TextBlock x:Name="TelemetryL4nText"
+                                       Text="0 / 31"
+                                       Style="{StaticResource ValueReadoutStyle}"
+                                       Foreground="{StaticResource AccentTealBrush}" />
+                            <Border Width="1"
+                                    Height="14"
+                                    Background="{StaticResource DividerBrush}"
+                                    Margin="10,0"
+                                    VerticalAlignment="Center" />
+                            <Button x:Name="DiagnosticsToggleBtn"
+                                    Content="自检与日志"
+                                    Style="{StaticResource ToolbarButtonStyle}"
+                                    FontSize="11.5"
+                                    Padding="7,2"
+                                    ToolTip="展开 / 收起底部「自检与日志台（预检自检 / 环境体检 / 编译日志）」"
+                                    Click="DiagnosticsToggleBtn_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Right Column: Native ScrollViewer Parameter Workbench + Fixed Action Bar -->
+            <Border Grid.Column="1"
+                    Background="{StaticResource PanelBgBrush}"
+                    BorderBrush="{StaticResource DividerBrush}"
+                    BorderThickness="1,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Native WPF ScrollViewer: Zero Overlap at Any Part Count or DPI -->
+                    <ScrollViewer x:Name="RightPanelScrollViewer"
+                                  Grid.Row="0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  PanningMode="VerticalOnly">
+                        <StackPanel Margin="14,12,14,14">
+
+                            <!-- Compact Environment Missing-Dependency Guide Card (only visible when EnvironmentDoctor detects errors) -->
+                            <Border x:Name="EnvMissingGuideCard"
+                                    Background="{StaticResource StatusDangerSurfaceBrush}"
+                                    BorderBrush="#6B2B33"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    Padding="9,7"
+                                    Margin="0,0,0,10"
+                                    Visibility="Collapsed">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="EnvMissingGuideTitle"
+                                                   Grid.Column="0"
+                                                   Text="环境缺项引导"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource StatusDangerTextBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <Button Content="查看详情"
+                                                Grid.Column="1"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="10.5"
+                                                Padding="6,1"
+                                                Foreground="{StaticResource StatusDangerTextBrush}"
+                                                Click="EnvDoctorHeaderBtn_Click" />
+                                    </Grid>
+                                    <ItemsControl x:Name="EnvMissingItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="{Binding Summary}"
+                                                               FontSize="11"
+                                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center"
+                                                               Margin="0,0,6,0" />
+                                                    <Button Grid.Column="1"
+                                                            Content="{Binding ActionLabel}"
+                                                            Tag="{Binding}"
+                                                            FontSize="10.5"
+                                                            Padding="6,1"
+                                                            Click="EnvDoctorActionBtn_Click">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding HasAction}" Value="False">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Section 1: Model & Target Survivor -->
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="模型与目标幸存者"
+                                           Style="{StaticResource SectionTitleStyle}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,6,0"
+                                           TextTrimming="CharacterEllipsis" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button Content="打开编译包"
+                                            Style="{StaticResource FlatButtonStyle}"
+                                            FontSize="{StaticResource FontSmall}"
+                                            Padding="7,3"
+                                            Margin="0,0,4,0"
+                                            Click="OpenModelButton_Click" />
+                                    <Button x:Name="OpenUnityEditorButton"
+                                            Content="打开编辑器"
+                                            ToolTip="释放后台常驻烘焙进程并启动 Unity 编辑器打开当前工程（若已打开则置顶窗口并支持联动秒导）"
+                                            Style="{StaticResource FlatButtonStyle}"
+                                            FontSize="{StaticResource FontSmall}"
+                                            Padding="7,3"
+                                            Margin="0,0,4,0"
+                                            IsEnabled="False"
+                                            Click="OpenUnityEditorButton_Click" />
+                                    <Button Content="选择 Unity 工程"
+                                            Style="{StaticResource FlatButtonStyle}"
+                                            FontSize="{StaticResource FontSmall}"
+                                            Padding="7,3"
+                                            Click="OpenProjectButton_Click" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Live VGUI Portrait Tile (Click to open Portrait Studio) -->
+                                <Border Grid.Column="0"
+                                        Width="54"
+                                        Height="54"
+                                        Background="{StaticResource SubSurfaceBgBrush}"
+                                        BorderBrush="{StaticResource BorderBrushMain}"
+                                        BorderThickness="1"
+                                        CornerRadius="2"
+                                        Margin="0,0,10,0"
+                                        ClipToBounds="True"
+                                        Cursor="Hand"
+                                        ToolTip="点击打开「角色头像工坊」自定义 3D 拍照、背景风格或本地图片"
+                                        MouseLeftButtonUp="VguiPortraitTile_MouseLeftButtonUp">
+                                    <Grid>
+                                        <TextBlock x:Name="VguiPlaceholderText"
+                                                   Text="VGUI"
+                                                   FontSize="{StaticResource FontSmall}"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                        <Image x:Name="VguiPreviewImage"
+                                               Stretch="UniformToFill"
+                                               VerticalAlignment="Top"
+                                               RenderOptions.BitmapScalingMode="HighQuality" />
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="ModelNameText"
+                                                   Grid.Column="0"
+                                                   Text="尚未选择模型"
+                                                   FontSize="{StaticResource FontBody}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <Button x:Name="CardPortraitStudioBtn"
+                                                Grid.Column="1"
+                                                Content="头像工坊"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                FontSize="10.5"
+                                                Padding="6,1"
+                                                Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
+                                                ToolTip="自定义该角色的 L4D2 局内/倒地/大厅/选人 4 张头像"
+                                                Click="PortraitStudioToggleBtn_Click" />
+                                    </Grid>
+                                    <TextBlock x:Name="ModelMetaText"
+                                               Text="支持 Unity 工程目录（自动执行 VRCSDK 角色预处理）或 .manikin / .manikin.zip 编译包"
+                                               FontSize="{StaticResource FontSmall}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,3,0,0"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel x:Name="ModelCardEntryPanel"
+                                        Margin="0,0,0,10"
+                                        Visibility="Collapsed">
+                                <TextBlock x:Name="ModelCardEntryLabel"
+                                           Text="选择工程中的角色（已烘焙角色命中缓存秒开）"
+                                           Style="{StaticResource FieldLabelStyle}"
+                                           Margin="0,0,0,4" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="ModelCardEntryCombo"
+                                              Grid.Column="0"
+                                              Style="{StaticResource FlatComboBoxStyle}"
+                                              DisplayMemberPath="DisplayName"
+                                              SelectionChanged="ModelCardEntryCombo_SelectionChanged" />
+                                    <Button x:Name="ModelCardRebakeButton"
+                                            Grid.Column="1"
+                                            Content="重新烘焙"
+                                            Style="{StaticResource FlatButtonStyle}"
+                                            FontSize="{StaticResource FontSmall}"
+                                            Padding="9,3"
+                                            Margin="6,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Visibility="Collapsed"
+                                            ToolTip="忽略本地缓存，强制通过 Unity 重新执行 VRCSDK 角色预处理并导出"
+                                            Click="RebakeButton_Click" />
+                                </Grid>
+                            </StackPanel>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="目标 L4D2 幸存者" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4" />
+                                    <ComboBox x:Name="SurvivorComboBox"
+                                              Style="{StaticResource FlatComboBoxStyle}"
+                                              DisplayMemberPath="DisplayName"
+                                              SelectionChanged="SurvivorComboBox_SelectionChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="自定义 Mod 名称" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4" />
+                                    <TextBox x:Name="ModTitleTextBox"
+                                             Style="{StaticResource FlatTextBoxStyle}"
+                                             TextChanged="ModTitleTextBox_TextChanged" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Named Roster Presets & 8-Survivor Matrix (2x4 Grid) -->
+                            <StackPanel Margin="0,0,0,10">
+                                <!-- Row 1: Section Header & Clear Active Preset -->
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="RosterHeaderText"
+                                               Grid.Column="0"
+                                               Text="角色方案 · 默认方案 (0/8)"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Typography.NumeralAlignment="Tabular"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                    <Button x:Name="ClearRosterBtn"
+                                            Grid.Column="1"
+                                            Content="清空本方案"
+                                            Style="{StaticResource ToolbarButtonStyle}"
+                                            Padding="6,1"
+                                            Visibility="Collapsed"
+                                            ToolTip="清空当前方案内的全部八人槽位（不影响其他方案）"
+                                            Click="ClearRosterBtn_Click" />
+                                </Grid>
+
+                                <!-- Row 2: Preset Switcher / Inline Rename + CRUD Toolbar -->
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Column="0">
+                                        <ComboBox x:Name="PresetComboBox"
+                                                  Style="{StaticResource CompactComboBoxStyle}"
+                                                  Height="26"
+                                                  DisplayMemberPath="DisplayLabel"
+                                                  ToolTip="切换已保存的多套角色方案（仅切换方案，不覆盖临时试装台）"
+                                                  SelectionChanged="PresetComboBox_SelectionChanged" />
+                                        <TextBox x:Name="PresetRenameTextBox"
+                                                 Style="{StaticResource FlatTextBoxStyle}"
+                                                 Height="26"
+                                                 Padding="6,2"
+                                                 FontSize="{StaticResource FontSmall}"
+                                                 Visibility="Collapsed"
+                                                 ToolTip="回车或失焦保存方案名称，按 Esc 取消"
+                                                 KeyDown="PresetRenameTextBox_KeyDown"
+                                                 LostKeyboardFocus="PresetRenameTextBox_LostKeyboardFocus" />
+                                    </Grid>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0">
+                                        <Button x:Name="NewPresetBtn"
+                                                Content="新建"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="7,2"
+                                                Margin="0,0,3,0"
+                                                ToolTip="新建一套空白角色方案"
+                                                Click="NewPresetBtn_Click" />
+                                        <Button x:Name="RenamePresetBtn"
+                                                Content="改名"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="7,2"
+                                                Margin="0,0,3,0"
+                                                ToolTip="原地重命名当前方案（回车保存，Esc 取消）"
+                                                Click="RenamePresetBtn_Click" />
+                                        <Button x:Name="DuplicatePresetBtn"
+                                                Content="复制"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="7,2"
+                                                Margin="0,0,3,0"
+                                                ToolTip="深拷贝当前方案的全部槽位为新方案"
+                                                Click="DuplicatePresetBtn_Click" />
+                                        <Button x:Name="DeletePresetBtn"
+                                                Content="删除"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Padding="7,2"
+                                                ToolTip="删除当前方案（仅剩 1 套时重置为空默认方案）"
+                                                Click="DeletePresetBtn_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Row 3: Prominent Explicit Save-to-Slot Action -->
+                                <Button x:Name="SaveCurrentSlotBtn"
+                                        Content="存入 Zoey 槽位"
+                                        Style="{StaticResource TealAccentButtonStyle}"
+                                        FontSize="{StaticResource FontSmall}"
+                                        Padding="10,4"
+                                        Margin="0,0,0,5"
+                                        IsEnabled="False"
+                                        ToolTip="将当前临时试装台的角色、部件与参数深拷贝存入所选幸存者槽位"
+                                        Click="SaveCurrentSlotBtn_Click" />
+
+                                <!-- Row 4: Unsaved Workbench Changes Notice (visible only when temp workbench diverges from bound slot) -->
+                                <Border x:Name="WorkbenchDirtyBanner"
+                                        Background="#2A2315"
+                                        BorderBrush="#785A1E"
+                                        BorderThickness="1"
+                                        CornerRadius="2"
+                                        Padding="8,4"
+                                        Margin="0,0,0,6"
+                                        Visibility="Collapsed">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="WorkbenchDirtyText"
+                                                   Grid.Column="0"
+                                                   Text="● 试装台有未存入改动（原方案未被覆盖）"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource StatusWarnBrush}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center" />
+                                        <Button x:Name="SaveDirtySlotBtn"
+                                                Grid.Column="1"
+                                                Content="存入槽位"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                Padding="6,1"
+                                                Margin="6,0,0,0"
+                                                Foreground="{StaticResource StatusWarnBrush}"
+                                                ToolTip="将当前试装台改动覆盖写入该幸存者槽位"
+                                                Click="SaveCurrentSlotBtn_Click" />
+                                    </Grid>
+                                </Border>
+
+                                <!-- Row 5: 2x4 Survivor Matrix -->
+                                <ItemsControl x:Name="RosterSlotsItemsControl">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="4" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="2">
+                                                <Button Tag="{Binding}"
+                                                        ToolTip="{Binding ToolTipText}"
+                                                        Click="RosterSlot_Click"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        Padding="6,4">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+                                                            <Setter Property="Background" Value="{StaticResource SubSurfaceBgBrush}" />
+                                                            <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsBound}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource ControlBgBrush}" />
+                                                                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrushMain}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource AccentBlueSurfaceBrush}" />
+                                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentBlueBrush}" />
+                                                                </DataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding IsSelected}" Value="True" />
+                                                                        <Condition Binding="{Binding IsBound}" Value="True" />
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Background" Value="{StaticResource AccentTealSurfaceBrush}" />
+                                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentTealBrush}" />
+                                                                </MultiDataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,12,1">
+                                                            <TextBlock Text="{Binding ShortName}"
+                                                                       FontSize="11.5"
+                                                                       FontWeight="SemiBold"
+                                                                       TextTrimming="CharacterEllipsis">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsBound}" Value="True">
+                                                                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                <Setter Property="Foreground" Value="{StaticResource AccentTealBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <TextBlock Text="●"
+                                                                       FontSize="9"
+                                                                       Foreground="{StaticResource StatusWarnBrush}"
+                                                                       VerticalAlignment="Center"
+                                                                       Margin="3,0,0,0">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding HasUnsavedChanges}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding DisplaySubText}"
+                                                                   FontSize="10.5"
+                                                                   TextTrimming="CharacterEllipsis">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsBound}" Value="True">
+                                                                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button Content="×"
+                                                        Tag="{Binding}"
+                                                        Click="RosterSlotUnbind_Click"
+                                                        Width="15"
+                                                        Height="15"
+                                                        Padding="0,-2,0,0"
+                                                        FontSize="10.5"
+                                                        HorizontalAlignment="Right"
+                                                        VerticalAlignment="Top"
+                                                        Margin="0,3,3,0"
+                                                        ToolTip="清空该幸存者槽位">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource ToolbarButtonStyle}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Setter Property="BorderThickness" Value="0" />
+                                                            <Setter Property="Background" Value="Transparent" />
+                                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsBound}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,2,0,12" />
+
+                            <!-- Section 2: Clothing & Mesh Parts (L4N Three-State Toggles) -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="服装与部件列表" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PartsCountSummaryText"
+                                           Grid.Column="1"
+                                           Text="0 部件 / L4N 0/31"
+                                           Style="{StaticResource FieldLabelStyle}"
+                                           Typography.NumeralAlignment="Tabular"
+                                           Margin="0,0,8,0" />
+                                <Button x:Name="AllAlwaysVisibleBtn"
+                                        Grid.Column="2"
+                                        Content="全部常驻"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Padding="7,2"
+                                        Click="AllAlwaysVisible_Click" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,6">
+                                <TextBox x:Name="PartFilterTextBox"
+                                         Style="{StaticResource FlatTextBoxStyle}"
+                                         FontSize="{StaticResource FontSmall}"
+                                         Padding="8,4"
+                                         TextChanged="PartFilterTextBox_TextChanged" />
+                                <TextBlock x:Name="PartFilterHintText"
+                                           Text="按部件名或材质筛选"
+                                           FontSize="{StaticResource FontSmall}"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="9,0,0,0"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False" />
+                            </Grid>
+
+                            <TextBlock Text="同组同选「选项1」= 同开同关，分选「选项1/选项2」= 互斥切换；右侧「1P」控制是否进入第一人称手臂"
+                                       FontSize="{StaticResource FontSmall}"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,8" />
+
+                            <Border Background="{StaticResource SubSurfaceBgBrush}"
+                                    BorderBrush="{StaticResource DividerBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    MaxHeight="264"
+                                    Margin="0,0,0,12">
+                                <Grid>
+                                    <TextBlock x:Name="PartsEmptyText"
+                                               Text="加载模型后将在此列出全部服装与网格部件，支持常驻、剔除与 L4N 动态开关"
+                                               FontSize="{StaticResource FontSmall}"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               TextWrapping="Wrap"
+                                               Padding="12,18"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center" />
+
+                                    <ScrollViewer x:Name="PartsListScrollViewer"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl x:Name="PartsItemsControl">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderBrush="{StaticResource DividerBrush}"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="8,6">
+                                                        <StackPanel>
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                                    <TextBlock Text="{Binding Name}"
+                                                                               FontSize="{StaticResource FontBody}"
+                                                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               ToolTip="{Binding Name}" />
+                                                                    <TextBlock Text="{Binding Subtitle}"
+                                                                               FontSize="{StaticResource FontSmall}"
+                                                                               Foreground="{StaticResource TextMutedBrush}"
+                                                                               Typography.NumeralAlignment="Tabular"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               Margin="0,1,0,0" />
+                                                                </StackPanel>
+
+                                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                    <Button Content="常驻"
+                                                                            Tag="{Binding}"
+                                                                            Click="PartModeAlways_Click"
+                                                                            Margin="0,0,2,0">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button" BasedOn="{StaticResource PartModeBtnStyle}">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsAlwaysVisible}" Value="True">
+                                                                                        <Setter Property="Background" Value="{StaticResource AccentBlueSurfaceBrush}" />
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource AccentBlueBrush}" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+
+                                                                    <Button Content="剔除"
+                                                                            Tag="{Binding}"
+                                                                            Click="PartModeHidden_Click"
+                                                                            Margin="0,0,2,0">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button" BasedOn="{StaticResource PartModeBtnStyle}">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                                        <Setter Property="Background" Value="{StaticResource StatusDangerSurfaceBrush}" />
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource StatusDangerBrush}" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource StatusDangerTextBrush}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+
+                                                                    <Button Content="L4N开关"
+                                                                            Tag="{Binding}"
+                                                                            Click="PartModeL4n_Click">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button" BasedOn="{StaticResource PartModeBtnStyle}">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsL4nToggle}" Value="True">
+                                                                                        <Setter Property="Background" Value="{StaticResource AccentTealSurfaceBrush}" />
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource AccentTealBrush}" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource AccentTealBrush}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+
+                                                                    <Button Content="1P"
+                                                                            Tag="{Binding}"
+                                                                            IsEnabled="{Binding CanToggleFirstPerson}"
+                                                                            ToolTip="{Binding FirstPersonArmToolTip}"
+                                                                            Click="PartFirstPersonToggle_Click"
+                                                                            Margin="4,0,0,0"
+                                                                            Padding="6,2">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button" BasedOn="{StaticResource PartModeBtnStyle}">
+                                                                                <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IncludeInFirstPersonArms}" Value="True">
+                                                                                        <Setter Property="Background" Value="{StaticResource AccentBlueSurfaceBrush}" />
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource AccentBlueBrush}" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                                                                    </DataTrigger>
+                                                                                    <Trigger Property="IsEnabled" Value="False">
+                                                                                        <Setter Property="Opacity" Value="0.35" />
+                                                                                        <Setter Property="Background" Value="{StaticResource ControlDisabledBrush}" />
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                                                    </Trigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+                                                                </StackPanel>
+                                                            </Grid>
+
+                                                            <!-- L4N Group & Option Row (visible only when IsL4nToggle is active) -->
+                                                            <Border Background="{StaticResource ControlBgBrush}"
+                                                                    BorderBrush="{StaticResource DividerBrush}"
+                                                                    BorderThickness="1"
+                                                                    CornerRadius="2"
+                                                                    Padding="6,4"
+                                                                    Margin="0,5,0,0">
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsL4nToggle}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                    <TextBlock Text="组名"
+                                                                               FontSize="{StaticResource FontSmall}"
+                                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                                               VerticalAlignment="Center"
+                                                                               Margin="0,0,5,0" />
+                                                                    <Grid Width="108" Margin="0,0,8,0">
+                                                                        <TextBox Height="22"
+                                                                                 Padding="5,1"
+                                                                                 FontSize="{StaticResource FontSmall}"
+                                                                                 Style="{StaticResource FlatTextBoxStyle}"
+                                                                                 Text="{Binding BodygroupGroup, Mode=OneWay}"
+                                                                                 Tag="{Binding}"
+                                                                                 ToolTip="填相同组名即可联动：同选「选项1」一键同开同关，分选「选项1/选项2」互斥切换；留空为独立开关"
+                                                                                 TextChanged="PartBodygroupGroup_TextChanged" />
+                                                                        <TextBlock Text="组名(同组联动)"
+                                                                                   FontSize="{StaticResource FontSmall}"
+                                                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                                                   Margin="6,0,4,0"
+                                                                                   VerticalAlignment="Center"
+                                                                                   IsHitTestVisible="False">
+                                                                            <TextBlock.Style>
+                                                                                <Style TargetType="TextBlock">
+                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    <Style.Triggers>
+                                                                                        <DataTrigger Binding="{Binding ShowGroupPlaceholder}" Value="True">
+                                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </TextBlock.Style>
+                                                                        </TextBlock>
+                                                                    </Grid>
+
+                                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                        <StackPanel.Style>
+                                                                            <Style TargetType="StackPanel">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding HasBodygroupGroup}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </StackPanel.Style>
+                                                                        <TextBlock Text="档位"
+                                                                                   FontSize="{StaticResource FontSmall}"
+                                                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                                                   VerticalAlignment="Center"
+                                                                                   Margin="0,0,5,0" />
+                                                                        <ComboBox Width="74"
+                                                                                  Height="22"
+                                                                                  Margin="0,0,8,0"
+                                                                                  Style="{StaticResource CompactComboBoxStyle}"
+                                                                                  ItemsSource="{Binding AvailableOptions}"
+                                                                                  DisplayMemberPath="Label"
+                                                                                  SelectedValuePath="OptionIndex"
+                                                                                  SelectedValue="{Binding BodygroupOptionIndex, Mode=OneWay}"
+                                                                                  Tag="{Binding}"
+                                                                                  ToolTip="同组同档位合并同开同关，同组不同档位互斥切换"
+                                                                                  SelectionChanged="PartBodygroupOption_SelectionChanged" />
+                                                                        <CheckBox Content="含全关"
+                                                                                  FontSize="{StaticResource FontSmall}"
+                                                                                  Style="{StaticResource FlatCheckBoxStyle}"
+                                                                                  IsChecked="{Binding GroupIncludeBlank, Mode=OneWay}"
+                                                                                  IsEnabled="{Binding IsGroupIncludeBlankEditable}"
+                                                                                  Tag="{Binding}"
+                                                                                  ToolTip="{Binding GroupIncludeBlankToolTip}"
+                                                                                  Click="PartBodygroupIncludeBlank_Click" />
+                                                                    </StackPanel>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+
+                            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,2,0,12" />
+
+                            <!-- Section 3: Proportion Trick & Pose Tuning -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="骨架与比例微调" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                                <Button Grid.Column="1"
+                                        Content="恢复默认"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Padding="7,2"
+                                        Click="ResetTuning_Click" />
+                            </Grid>
+
+                            <CheckBox x:Name="MatchReferenceHeightCheckBox"
+                                      Content="等比匹配原版幸存者身高（保持角色原头身比）"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,6"
+                                      Click="MatchReferenceHeightCheckBox_Click" />
+
+                            <CheckBox x:Name="UniformMedianHeightCheckBox"
+                                      Content="统一八人身高（按原版八人中位身高齐平）"
+                                      ToolTip="开启后不再随高个子（Coach/Francis）变高或随矮个子（Rochelle/Zoey）变矮，统一按原版八人中位头高（64.6 英寸）等比对齐"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="False"
+                                      Margin="18,0,0,6"
+                                      Click="UniformMedianHeightCheckBox_Click" />
+
+                            <CheckBox x:Name="ProportionTrickCheckBox"
+                                      Content="启用身高比例自适应 ($proportiontrick)"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,8"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <!-- Height Scale -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="身高缩放" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="HeightScaleSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="0.50" Maximum="2.00" Value="1.00"
+                                        SmallChange="0.01" LargeChange="0.05"
+                                        ValueChanged="GeometrySlider_ValueChanged" />
+                                <TextBlock x:Name="HeightScaleValueText" Grid.Column="2" Text="1.00x" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <!-- Ground Offset -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="脚底贴地偏移" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="GroundOffsetSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="-6.0" Maximum="6.0" Value="0.0"
+                                        SmallChange="0.1" LargeChange="0.5"
+                                        ValueChanged="GeometrySlider_ValueChanged" />
+                                <TextBlock x:Name="GroundOffsetValueText" Grid.Column="2" Text="0.0&quot;" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <!-- Arm Fold -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="A-Pose 手臂收拢" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="ArmFoldSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="-15" Maximum="30" Value="0"
+                                        SmallChange="1" LargeChange="5"
+                                        ValueChanged="GeometrySlider_ValueChanged" />
+                                <TextBlock x:Name="ArmFoldValueText" Grid.Column="2" Text="0.0°" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <!-- Weapon Hand Forward Offset -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="右手枪位前后" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="WeaponOffsetSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="-4.0" Maximum="4.0" Value="0.0"
+                                        SmallChange="0.1" LargeChange="0.5"
+                                        ValueChanged="GeometrySlider_ValueChanged" />
+                                <TextBlock x:Name="WeaponOffsetValueText" Grid.Column="2" Text="0.0&quot;" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,2,0,12" />
+
+                            <!-- Section 4: Jigglebones -->
+                            <TextBlock Text="物理飘骨 ($jigglebone)" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8" />
+
+                            <CheckBox x:Name="EnableJiggleCheckBox"
+                                      Content="启用发丝与服饰物理飘骨"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,7"
+                                      Click="JiggleToggle_Click" />
+
+                            <StackPanel x:Name="PhysBoneChainsPanel" Margin="0,0,0,10">
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="PhysBoneSummaryText"
+                                               Grid.Column="0"
+                                               Text="当前模型无物理动骨链"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Typography.NumeralAlignment="Tabular" />
+                                    <StackPanel x:Name="PhysBoneBatchButtons" Grid.Column="1" Orientation="Horizontal">
+                                        <Button x:Name="PhysBoneAllOnBtn"
+                                                Content="全开"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                Padding="6,1"
+                                                Margin="0,0,2,0"
+                                                Click="PhysBoneAllOn_Click" />
+                                        <Button x:Name="PhysBoneResetDefaultBtn"
+                                                Content="默认"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                Padding="6,1"
+                                                Margin="0,0,2,0"
+                                                Click="PhysBoneResetDefault_Click" />
+                                        <Button x:Name="PhysBoneAllOffBtn"
+                                                Content="全关"
+                                                Style="{StaticResource ToolbarButtonStyle}"
+                                                Padding="6,1"
+                                                Click="PhysBoneAllOff_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border x:Name="PhysBoneListBorder"
+                                        Background="{StaticResource SubSurfaceBgBrush}"
+                                        BorderBrush="{StaticResource DividerBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="2"
+                                        Visibility="Collapsed">
+                                    <ScrollViewer MaxHeight="156"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl x:Name="PhysBoneChainsItemsControl">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderBrush="{StaticResource DividerBrush}"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="7,4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <CheckBox Grid.Column="0"
+                                                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                                                      IsChecked="{Binding IsEnabled, Mode=OneWay}"
+                                                                      Tag="{Binding}"
+                                                                      ToolTip="{Binding RootBoneName}"
+                                                                      Click="PhysBoneChainCheckBox_Click">
+                                                                <TextBlock Text="{Binding DisplayName}"
+                                                                           FontSize="{StaticResource FontSmall}"
+                                                                           TextTrimming="CharacterEllipsis" />
+                                                            </CheckBox>
+                                                            <TextBlock Grid.Column="1"
+                                                                       Text="{Binding BadgeText}"
+                                                                       FontSize="{StaticResource FontSmall}"
+                                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                                       Typography.NumeralAlignment="Tabular"
+                                                                       VerticalAlignment="Center"
+                                                                       Margin="8,0,0,0" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+                            </StackPanel>
+
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="防穿模摆动锥角" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="JiggleConeSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="0" Maximum="35" Value="15"
+                                        SmallChange="1" LargeChange="5"
+                                        ValueChanged="JiggleSlider_ValueChanged" />
+                                <TextBlock x:Name="JiggleConeValueText" Grid.Column="2" Text="15°" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="弹簧刚度" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="JiggleStiffnessSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="20" Maximum="200" Value="85"
+                                        SmallChange="5" LargeChange="20"
+                                        ValueChanged="JiggleSlider_ValueChanged" />
+                                <TextBlock x:Name="JiggleStiffnessValueText" Grid.Column="2" Text="85" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="108" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="阻尼系数" Style="{StaticResource FieldLabelStyle}" />
+                                <Slider x:Name="JiggleDampingSlider"
+                                        Grid.Column="1"
+                                        Style="{StaticResource FlatSliderStyle}"
+                                        Minimum="2" Maximum="25" Value="10"
+                                        SmallChange="1" LargeChange="5"
+                                        ValueChanged="JiggleSlider_ValueChanged" />
+                                <TextBlock x:Name="JiggleDampingValueText" Grid.Column="2" Text="10" Style="{StaticResource ValueReadoutStyle}" HorizontalAlignment="Right" />
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,2,0,12" />
+
+                            <!-- Section 5: Anime Shader, Outline, Arms & VGUI -->
+                            <TextBlock Text="材质与导出选项" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8" />
+
+                            <CheckBox x:Name="UnlitSelfIllumCheckBox"
+                                      Content="纯自发光材质（不受游戏光照影响）"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="False"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="AnimeLightwarpCheckBox"
+                                      Content="二次元卡通材质 (Lightwarp 硬阴影)"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="AlphaTestCheckBox"
+                                      Content="透明裁剪 ($alphatest 防发丝透视)"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="OutlineCheckBox"
+                                      Content="生成外轮廓描边 (Inverted Hull)"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="False"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="FirstPersonArmsCheckBox"
+                                      Content="生成第一人称手臂 (v_arms)"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="VguiIconsCheckBox"
+                                      Content="生成 VGUI 选人与血条图标"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,7"
+                                      Click="PipelineCheckBox_Click" />
+
+                            <CheckBox x:Name="AutoNekoMdlCheckBox"
+                                      Content="高模自动切换 NekoMDL 编译器"
+                                      Style="{StaticResource FlatCheckBoxStyle}"
+                                      IsChecked="True"
+                                      Margin="0,0,0,4"
+                                      Click="PipelineCheckBox_Click" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Fixed Bottom Export Action Bar -->
+                    <Border Grid.Row="1"
+                            Background="{StaticResource SubSurfaceBgBrush}"
+                            BorderBrush="{StaticResource BorderBrushMain}"
+                            BorderThickness="0,1,0,0"
+                            Padding="14,10,14,12">
+                        <StackPanel>
+                            <!-- Output Directory Selector -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="输出目录"
+                                           Style="{StaticResource FieldLabelStyle}"
+                                           Margin="0,0,8,0" />
+                                <TextBox x:Name="OutputDirTextBox"
+                                         Grid.Column="1"
+                                         Style="{StaticResource FlatTextBoxStyle}"
+                                         FontSize="{StaticResource FontSmall}"
+                                         Padding="7,3"
+                                         IsReadOnly="True"
+                                         Margin="0,0,6,0" />
+                                <Button x:Name="BrowseOutputDirBtn"
+                                        Grid.Column="2"
+                                        Content="选择"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        FontSize="{StaticResource FontSmall}"
+                                        Padding="10,3"
+                                        Click="BrowseOutputDir_Click" />
+                            </Grid>
+
+                            <!-- Primary & Secondary Export Buttons -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="GenerateVpkBtn"
+                                        Grid.Column="0"
+                                        Content="一键生成并打包 .vpk"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        IsEnabled="False"
+                                        Click="GenerateVpk_Click" />
+
+                                <Button x:Name="InstallAddonsBtn"
+                                        Grid.Column="2"
+                                        Content="装入求生 addons"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        Padding="11,7"
+                                        IsEnabled="False"
+                                        Click="InstallAddons_Click" />
+                            </Grid>
+
+                            <!-- Roster Batch Export Row -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="GenerateRosterBatchBtn"
+                                        Grid.Column="0"
+                                        Content="批量导出本方案 (0/8)"
+                                        Style="{StaticResource TealAccentButtonStyle}"
+                                        IsEnabled="False"
+                                        ToolTip="按当前激活的角色方案中各幸存者已存的模型与参数，一键批量编译导出 .vpk"
+                                        Click="GenerateRosterBatch_Click" />
+
+                                <Button x:Name="InstallRosterAddonsBtn"
+                                        Grid.Column="2"
+                                        Content="批量装入 addons"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        Padding="11,6"
+                                        IsEnabled="False"
+                                        ToolTip="批量编译当前激活方案的全部已存幸存者 .vpk 并直接装入 L4D2 addons 目录与 addonlist.txt"
+                                        Click="InstallRosterAddons_Click" />
+                            </Grid>
+
+                            <Button x:Name="GenerateEightPackBtn"
+                                    Content="当前单模型导出八人包（生成 8 个独立 .vpk）"
+                                    Style="{StaticResource FlatButtonStyle}"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Padding="8,4"
+                                    IsEnabled="False"
+                                    Margin="0,0,0,8"
+                                    ToolTip="将当前单个模型一次性批量生成 Zoey / Rochelle / Nick / Ellis / Coach / Bill / Francis / Louis 共 8 个独立单角色 .vpk"
+                                    Click="GenerateEightPack_Click" />
+
+                            <!-- Progress Bar & Status Line -->
+                            <ProgressBar x:Name="WorkProgressBar"
+                                         Style="{StaticResource FlatProgressBarStyle}"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Value="0"
+                                         Margin="0,0,0,5" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ScrollViewer Grid.Column="0"
+                                              MaxHeight="132"
+                                              VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <TextBox x:Name="StatusMessageText"
+                                             Text="拖入 VRChat 模型或点击打开模型开始预览与转换"
+                                             FontSize="{StaticResource FontSmall}"
+                                             Foreground="{StaticResource TextSecondaryBrush}"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Padding="0"
+                                             IsReadOnly="True"
+                                             IsTabStop="False"
+                                             TextWrapping="Wrap" />
+                                </ScrollViewer>
+                                <TextBlock x:Name="StatusPercentText"
+                                           Grid.Column="1"
+                                           Text=""
+                                           FontSize="{StaticResource FontSmall}"
+                                           Foreground="{StaticResource AccentTealBrush}"
+                                           Typography.NumeralAlignment="Tabular"
+                                           Margin="8,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
