@@ -114,7 +114,7 @@ public sealed record UnityEditorLaunchResult(
 /// </summary>
 public sealed partial class UnityAutoBakeService
 {
-    public const int ExpectedBridgeVersion = 22;
+    public const int ExpectedBridgeVersion = 23;
     private const string EmbeddedBridgeResourceName = "UnityBridge.ManikinBakedExporter.cs";
     private const string RelativeBridgeScriptPath = "Assets/Editor/ManikinBakedExporter.cs";
 

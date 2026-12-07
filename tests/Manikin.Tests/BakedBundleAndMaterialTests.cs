@@ -196,10 +196,10 @@ public sealed class BakedBundleAndMaterialTests
             Assert.False(UnityAutoBakeService.EnsureBridgeScriptInstalled(tmpDir));
 
             // Stale v10 script upgrade check -> must overwrite with v20
-            File.WriteAllText(installed, code.Replace("BridgeVersion = 22;", "BridgeVersion = 10;", StringComparison.Ordinal));
+            File.WriteAllText(installed, code.Replace("BridgeVersion = 23;", "BridgeVersion = 10;", StringComparison.Ordinal));
             Assert.True(UnityAutoBakeService.EnsureBridgeScriptInstalled(tmpDir));
             string upgraded = File.ReadAllText(installed);
-            Assert.Contains("public const int BridgeVersion = 22;", upgraded);
+            Assert.Contains("public const int BridgeVersion = 23;", upgraded);
         }
         finally
         {
@@ -210,10 +210,10 @@ public sealed class BakedBundleAndMaterialTests
     [Fact]
     public void UnityBridgeV7_StrictPreprocessAntiCullingAndLilToonAlpha_ContractVerification()
     {
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
 
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", code);
+        Assert.Contains("public const int BridgeVersion = 23;", code);
         Assert.DoesNotContain("ApplyLightweightModularAvatarFallback", code, StringComparison.Ordinal);
         Assert.DoesNotContain("ResolveMaObjectReferenceTransform", code, StringComparison.Ordinal);
         Assert.DoesNotContain("UnpackPrefabInstances", code, StringComparison.Ordinal);

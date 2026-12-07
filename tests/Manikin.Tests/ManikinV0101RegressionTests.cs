@@ -206,9 +206,9 @@ public sealed class ManikinV0101RegressionTests
     [Fact]
     public void UnityBridgeV14_EvaluatesOnlyFxLayerAndRestoresCleanHumanoidPose()
     {
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", code, StringComparison.Ordinal);
+        Assert.Contains("public const int BridgeVersion = 23;", code, StringComparison.Ordinal);
         Assert.Contains("string[] orderedLayerTypes = { \"FX\" };", code, StringComparison.Ordinal);
         Assert.Contains("EvaluateInitialAvatarStateWithPlayableGraph", code, StringComparison.Ordinal);
     }
@@ -361,7 +361,7 @@ public sealed class ManikinV0101RegressionTests
         using var reader = new StreamReader(stream!, Encoding.UTF8);
         string src = reader.ReadToEnd();
 
-        Assert.Contains("public const int BridgeVersion = 22;", src, StringComparison.Ordinal);
+        Assert.Contains("public const int BridgeVersion = 23;", src, StringComparison.Ordinal);
         Assert.Contains("private static bool IsWorldFixedFollowerSubtree(Transform t, Transform avatarRoot)", src, StringComparison.Ordinal);
         Assert.Contains("ParentConstraint", src, StringComparison.Ordinal);
         Assert.Contains("PositionConstraint", src, StringComparison.Ordinal);

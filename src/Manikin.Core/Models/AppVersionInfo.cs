@@ -28,6 +28,6 @@ public static class AppVersionInfo
         if (ver is not null)
             return $"{ver.Major}.{ver.Minor}.{Math.Max(0, ver.Build)}";
 
-        return "0.15.8";
+        return "0.15.9";
     }
 }

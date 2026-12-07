@@ -5934,6 +5934,12 @@ public sealed class AvatarRetargetPipeline
         // so inner pink skin never pokes out through loose 1P sleeves (e.g. hoodie).
         finalTris = CullSleeveCoveredInnerArmTriangles(finalTris, vmByName);
 
+        // Soft C1 radial flare compression on oversized 1P bell-cuff sleeves:
+        // leaves bare arms & tight arm warmers (r <= 2.05") untouched while smoothly contracting
+        // wide flared forearm/wrist cuffs (3.5"-6.0") into a safe 1P silhouette (<= 2.55") so
+        // enabling wide sleeves in 1P never blocks the 51-deg crosshair during sniper/rifle reload.
+        CompressExcessiveFirstPersonSleeveFlare(finalTris, vmByName);
+
         // Close proximal shoulder open boundary loops with a smooth cap bound 100% to UpperArm
         // (strictly within the 36 universal arm bones, reusing the arm's own material & uniform interior UV)
         // so raising the upper arm into 1P view (e.g. Rifle Deploy) never exposes a hollow dark cylinder interior.
@@ -6185,6 +6191,137 @@ public sealed class AvatarRetargetPipeline
                 result.Add(triangles[i]);
         }
         return result;
+    }
+
+    private static void CompressExcessiveFirstPersonSleeveFlare(
+        List<VmArmTriangle> triangles,
+        Dictionary<string, SmdBone> vmByName)
+    {
+        if (triangles.Count == 0)
+            return;
+
+        var fingerVmIds = new HashSet<int>();
+        var distalNonFingerVmIds = new HashSet<int>();
+        foreach (var vmb in vmByName.Values)
+        {
+            if (vmb.Name.Contains("_Finger", StringComparison.OrdinalIgnoreCase))
+            {
+                fingerVmIds.Add(vmb.Id);
+            }
+            else if (vmb.Name.Contains("_Forearm", StringComparison.OrdinalIgnoreCase) ||
+                     vmb.Name.Contains("_Hand", StringComparison.OrdinalIgnoreCase) ||
+                     vmb.Name.Contains("_Driven_ulna", StringComparison.OrdinalIgnoreCase))
+            {
+                distalNonFingerVmIds.Add(vmb.Id);
+            }
+        }
+
+        const float ForearmSoftRadius = 1.85f;
+        const float ForearmMaxRadius = 2.20f;
+        const float UpperArmSoftRadius = 2.25f;
+        const float UpperArmMaxRadius = 2.75f;
+
+        bool TryGetSideAxes(
+            string prefix,
+            out Vector3 uPos, out Vector3 uAxis, out float uLen,
+            out Vector3 fPos, out Vector3 fAxis, out float fLen)
+        {
+            uPos = uAxis = fPos = fAxis = Vector3.Zero;
+            uLen = fLen = 0f;
+            if (!vmByName.TryGetValue(prefix + "UpperArm", out var vmU) ||
+                !vmByName.TryGetValue(prefix + "Forearm", out var vmF) ||
+                !vmByName.TryGetValue(prefix + "Hand", out var vmH))
+                return false;
+
+            uPos = vmU.WorldPosition;
+            fPos = vmF.WorldPosition;
+            Vector3 uRaw = fPos - uPos;
+            Vector3 fRaw = vmH.WorldPosition - fPos;
+            uLen = uRaw.Length();
+            fLen = fRaw.Length();
+            if (uLen < 1e-3f || fLen < 1e-3f) return false;
+            uAxis = uRaw / uLen;
+            fAxis = fRaw / fLen;
+            return true;
+        }
+
+        bool hasL = TryGetSideAxes("ValveBiped.Bip01_L_", out var lUPos, out var lUAxis, out var lULen, out var lFPos, out var lFAxis, out var lFLen);
+        bool hasR = TryGetSideAxes("ValveBiped.Bip01_R_", out var rUPos, out var rUAxis, out var rULen, out var rFPos, out var rFAxis, out var rFLen);
+        if (!hasL && !hasR)
+            return;
+
+        RetargetedVertex CompressVertex(
+            RetargetedVertex v,
+            Vector3 uPos, Vector3 uAxis, float uLen,
+            Vector3 fPos, Vector3 fAxis, float fLen)
+        {
+            // Never distort finger geometry
+            if (SumWeightOnSet(v, fingerVmIds) >= 0.15f)
+                return v;
+
+            float tU = Math.Clamp(Vector3.Dot(v.Position - uPos, uAxis) / uLen, -0.35f, 1.0f);
+            Vector3 pU = uPos + uAxis * (tU * uLen);
+            Vector3 dU = v.Position - pU;
+            float rU = dU.Length();
+
+            float tF = Math.Clamp(Vector3.Dot(v.Position - fPos, fAxis) / fLen, 0.0f, 1.35f);
+            Vector3 pF = fPos + fAxis * (tF * fLen);
+            Vector3 dF = v.Position - pF;
+            float rF = dF.Length();
+
+            bool preferForearm = SumWeightOnSet(v, distalNonFingerVmIds) >= 0.50f || rF <= rU;
+            Vector3 axisPt = preferForearm ? pF : pU;
+            Vector3 radial = preferForearm ? dF : dU;
+            float r = preferForearm ? rF : rU;
+            float rSoft = preferForearm ? ForearmSoftRadius : UpperArmSoftRadius;
+            float rMax = preferForearm ? ForearmMaxRadius : UpperArmMaxRadius;
+
+            if (r <= rSoft || r < 1e-5f)
+                return v;
+
+            float span = rMax - rSoft;
+            float newR = rSoft + span * MathF.Tanh((r - rSoft) / span);
+            Vector3 newPos = axisPt + radial * (newR / r);
+
+            return new RetargetedVertex
+            {
+                Position = newPos,
+                Normal = v.Normal,
+                Uv = v.Uv,
+                LinkCount = v.LinkCount,
+                Bone0 = v.Bone0,
+                Weight0 = v.Weight0,
+                Bone1 = v.Bone1,
+                Weight1 = v.Weight1,
+                Bone2 = v.Bone2,
+                Weight2 = v.Weight2
+            };
+        }
+
+        for (int i = 0; i < triangles.Count; i++)
+        {
+            var tri = triangles[i];
+            if (tri.IsLeft)
+            {
+                if (!hasL) continue;
+                triangles[i] = tri with
+                {
+                    V0 = CompressVertex(tri.V0, lUPos, lUAxis, lULen, lFPos, lFAxis, lFLen),
+                    V1 = CompressVertex(tri.V1, lUPos, lUAxis, lULen, lFPos, lFAxis, lFLen),
+                    V2 = CompressVertex(tri.V2, lUPos, lUAxis, lULen, lFPos, lFAxis, lFLen)
+                };
+            }
+            else
+            {
+                if (!hasR) continue;
+                triangles[i] = tri with
+                {
+                    V0 = CompressVertex(tri.V0, rUPos, rUAxis, rULen, rFPos, rFAxis, rFLen),
+                    V1 = CompressVertex(tri.V1, rUPos, rUAxis, rULen, rFPos, rFAxis, rFLen),
+                    V2 = CompressVertex(tri.V2, rUPos, rUAxis, rULen, rFPos, rFAxis, rFLen)
+                };
+            }
+        }
     }
 
     private static void CapProximalArmOpenBoundaries(

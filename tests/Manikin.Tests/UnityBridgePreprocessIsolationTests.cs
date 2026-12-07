@@ -17,8 +17,8 @@ public sealed class UnityBridgePreprocessIsolationTests
     {
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
 
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
-        Assert.Contains("public const int BridgeVersion = 22;", code, StringComparison.Ordinal);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Contains("public const int BridgeVersion = 23;", code, StringComparison.Ordinal);
 
         // 1. Active Scene + activeSelf + Selection.activeGameObject setup with finally restoration
         Assert.Contains("SceneManager.GetActiveScene()", code, StringComparison.Ordinal);
@@ -64,7 +64,7 @@ public sealed class UnityBridgePreprocessIsolationTests
             Assert.True(updated);
 
             string installed = File.ReadAllText(targetScript, Encoding.UTF8);
-            Assert.Contains("public const int BridgeVersion = 22;", installed, StringComparison.Ordinal);
+            Assert.Contains("public const int BridgeVersion = 23;", installed, StringComparison.Ordinal);
             Assert.Contains("InvokeVrcPreprocessCallbacksIsolated", installed, StringComparison.Ordinal);
 
             // Second call MUST be idempotent and return false

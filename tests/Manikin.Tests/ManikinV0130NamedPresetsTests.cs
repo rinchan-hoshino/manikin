@@ -314,7 +314,7 @@ public sealed class ManikinV0130NamedPresetsTests
             }
         }
 
-        Assert.Contains("v0.15.8", mainXaml, StringComparison.Ordinal);
+        Assert.Contains("v0.15.9", mainXaml, StringComparison.Ordinal);
         Assert.Contains("VRCSDK", mainXaml, StringComparison.Ordinal);
     }
 }

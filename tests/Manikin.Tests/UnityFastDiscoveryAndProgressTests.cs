@@ -329,9 +329,9 @@ public sealed class UnityFastDiscoveryAndProgressTests
             Assert.Equal(sorted.Select(a => a.EntryId).ToArray(), sortedPkg.Select(e => e.Id).ToArray());
 
             // Bridge v14 contract check: no Prefab discovery, no mtime shuffle, no 24-scene cap
-            Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+            Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
             string bridgeCode = UnityAutoBakeService.LoadEmbeddedBridgeScript();
-            Assert.Contains("public const int BridgeVersion = 22;", bridgeCode);
+            Assert.Contains("public const int BridgeVersion = 23;", bridgeCode);
             Assert.DoesNotContain("AssetDatabase.FindAssets(\"t:Prefab\"", bridgeCode, StringComparison.Ordinal);
             Assert.DoesNotContain("File.GetLastWriteTimeUtc", bridgeCode, StringComparison.Ordinal);
             Assert.DoesNotContain("Math.Min(scenePaths.Count, 24)", bridgeCode, StringComparison.Ordinal);

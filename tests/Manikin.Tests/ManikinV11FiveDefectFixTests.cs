@@ -16,10 +16,10 @@ public class ManikinV11FiveDefectFixTests
     [Fact]
     public void BridgeV11_ContainsMissingShaderFallbackAaoStripFxVisibilityAndSrgbReadGuard()
     {
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
 
-        Assert.Contains("public const int BridgeVersion = 22;", code);
+        Assert.Contains("public const int BridgeVersion = 23;", code);
         Assert.DoesNotContain("sqrMagnitude <= 1e-12f", code);
         Assert.Contains("cx * cx + cy * cy + cz * cz <= 1e-20", code);
         Assert.Contains("Hidden/InternalErrorShader", code);

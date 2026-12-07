@@ -587,7 +587,7 @@ public sealed class Stage2BMultiBaseBenchmarkTests
         {
             Name = $"Bench_{spec.Kind}",
             SourceFormat = "VRCSDK 角色预处理",
-            BridgeVersion = 22
+            BridgeVersion = 23
         };
 
         // 1 opaque material with valid 16x16 white PNG RGBA texture so diagnostics has 0 missing-texture warnings

@@ -17,9 +17,9 @@ public sealed class ManikinV0152RegressionTests
     public void V0152_1_CutoutWithSparseTransparentAlphaMask_ForcesDxt5EightBitAlpha_RgbEdgeBleed_AndAlphaTestVmt()
     {
         // Bridge v19 contract: generic _AlphaMask / _ClippingMask + _Inverse_Clipping + 4-pass RGB edge bleed
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
         string bridgeCode = UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", bridgeCode, StringComparison.Ordinal);
+        Assert.Contains("public const int BridgeVersion = 23;", bridgeCode, StringComparison.Ordinal);
         Assert.Contains("_ClippingMask", bridgeCode, StringComparison.Ordinal);
         Assert.Contains("_Inverse_Clipping", bridgeCode, StringComparison.Ordinal);
         Assert.Contains("BleedCutoutTransparentRgb", bridgeCode, StringComparison.Ordinal);

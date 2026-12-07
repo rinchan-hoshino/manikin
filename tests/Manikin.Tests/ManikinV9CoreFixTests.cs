@@ -79,9 +79,9 @@ public class ManikinV9CoreFixTests
         Assert.Equal("Translucent", semiMode);
 
         // 5. Bridge script contract check for v14
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", code);
+        Assert.Contains("public const int BridgeVersion = 23;", code);
         Assert.Contains("renderQueue < 2500", code);
         Assert.Contains("\"_ZWrite\"", code);
         Assert.Contains("\"_TransparentMode\"", code);

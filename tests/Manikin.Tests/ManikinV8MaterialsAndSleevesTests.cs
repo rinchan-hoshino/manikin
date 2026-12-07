@@ -118,10 +118,10 @@ public class ManikinV8MaterialsAndSleevesTests
     [Fact]
     public void UnityBridgeV8_GlassTwoPassFurCutoffAndParentConstraint_ContractVerification()
     {
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
 
-        Assert.Contains("public const int BridgeVersion = 22;", code);
+        Assert.Contains("public const int BridgeVersion = 23;", code);
         Assert.Contains("ShaderUtil.GetPropertyCount", code);
         Assert.Contains("m_SavedProperties.m_Colors", code);
         Assert.Contains("_Incident_Color", code);

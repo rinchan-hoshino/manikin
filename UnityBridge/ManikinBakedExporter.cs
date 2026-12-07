@@ -38,7 +38,7 @@ namespace Manikin.UnityBridge
     public static class ManikinBakedExporter
     {
         private const string MenuPath = "Tools/Manikin/Export Baked Avatar (.manikin)";
-        public const int BridgeVersion = 22;
+        public const int BridgeVersion = 23;
         private const int ManifestVersion = 3;
         private const int MeshBinaryVersion = 2;
         private const int BinaryMagic = 0x424D4B4D; // "MKMB"
@@ -655,16 +655,37 @@ namespace Manikin.UnityBridge
         private static GameObject FindByHierarchyPath(Scene scene, string hierarchyPath)
         {
             GameObject[] roots = scene.GetRootGameObjects();
+            GameObject nonDescriptorFallback = null;
             for (int r = 0; r < roots.Length; r++)
             {
                 Transform[] transforms = roots[r].GetComponentsInChildren<Transform>(true);
                 for (int i = 0; i < transforms.Length; i++)
                 {
                     if (string.Equals(GetHierarchyPath(transforms[i]), hierarchyPath, StringComparison.Ordinal))
-                        return transforms[i].gameObject;
+                    {
+                        GameObject go = transforms[i].gameObject;
+                        if (HasAvatarDescriptor(go))
+                            return go;
+                        if (nonDescriptorFallback == null)
+                            nonDescriptorFallback = go;
+                    }
                 }
             }
-            return null;
+
+            // If the exact hierarchyPath matched an outer prefab/folder wrapper without VRCAvatarDescriptor,
+            // descend into its subtree to locate the actual avatar root with VRCAvatarDescriptor.
+            if (nonDescriptorFallback != null)
+            {
+                Transform[] childTransforms = nonDescriptorFallback.GetComponentsInChildren<Transform>(true);
+                for (int i = 0; i < childTransforms.Length; i++)
+                {
+                    GameObject childGo = childTransforms[i].gameObject;
+                    if (HasAvatarDescriptor(childGo))
+                        return childGo;
+                }
+            }
+
+            return nonDescriptorFallback;
         }
 
         private static GameObject FindFirstAvatarInScene(Scene scene)
@@ -877,6 +898,7 @@ namespace Manikin.UnityBridge
                 {
                     if (mat == null) return -1;
                     Material effectiveMat = ResolveEffectiveMaterialWithPropertyBlock(rend, subMeshIdx, mat, transientExportMaterials);
+                    if (IsNonSurfaceOverlayFilterMaterial(effectiveMat)) return -1;
                     string cacheKey = BuildEffectiveMaterialCacheKey(effectiveMat, ignoreMasks: false);
                     if (effectiveMaterialToIndex.TryGetValue(cacheKey, out int existing)) return existing;
                     int idx = uniqueMaterials.Count;
@@ -2146,13 +2168,20 @@ namespace Manikin.UnityBridge
             renderer.GetPropertyBlock(mpb);
             if (!mpb.isEmpty)
             {
-                ExtractPropertyBlockIntoOverrides(mpb, mats[0], MakeRendererSlotKey(rendererIndex, -1), target);
+                // Resolve renderer-wide MPB properties per-slot against each slot's own Material shader
+                // so properties from mats[0] never leak onto or miss different shaders on mats[1..N].
+                for (int s = 0; s < mats.Length; s++)
+                {
+                    if (mats[s] != null)
+                        ExtractPropertyBlockIntoOverrides(mpb, mats[s], MakeRendererSlotKey(rendererIndex, s), target);
+                }
             }
 
             if (mats.Length > 1)
             {
                 for (int s = 0; s < mats.Length; s++)
                 {
+                    if (mats[s] == null) continue;
                     mpb.Clear();
                     renderer.GetPropertyBlock(mpb, s);
                     if (!mpb.isEmpty)
@@ -4417,6 +4446,7 @@ namespace Manikin.UnityBridge
                 if (mat == null) continue;
 
                 int matIdx = getOrAddMaterialForSubMesh(sm, mat);
+                if (matIdx < 0) continue;
                 int startVert = rec.Vertices.Count;
 
                 for (int t = 0; t + 2 < tris.Length; t += 3)
@@ -5350,11 +5380,17 @@ namespace Manikin.UnityBridge
 
                 bakerMat.SetTexture("_MainTex", effectiveMain);
                 bakerMat.SetColor("_Color", baseColor);
+                bakerMat.SetVector("_MainTex_ScrollRotate", Vector4.zero);
                 bakerMat.SetVector("_MainTexHSVG", mainHsvg);
                 bakerMat.SetFloat("_MainGradationStrength", mainGradStrength);
                 bakerMat.SetTexture("_MainGradationTex", mainGradTex != null ? mainGradTex : Texture2D.whiteTexture);
                 bakerMat.SetTexture("_MainColorAdjustMask", mainColorAdjustMask != null ? mainColorAdjustMask : Texture2D.whiteTexture);
 
+                // Mirror official lilEditorTextureBaker: Hidden/ltsother_baker declares several decal/layer
+                // uniforms (e.g. _Main2ndTexDecalAnimation, _Main2ndTexDecalSubParam, _Main2ndTexAlphaMode,
+                // _Main2ndTex_ScrollRotate) only in its HLSL CBUFFER, NOT in ShaderLab Properties {}.
+                // Never gate bakerMat SetFloat/SetVector calls on bakerMat.HasProperty(...), otherwise
+                // DecalAnimation stays (0,0,0,0) and lilCalcAtlasAnimationAtAnimTime evaluates 0/0 = NaN.
                 if (has2nd)
                 {
                     bakerMat.SetFloat("_UseMain2ndTex", 1f);
@@ -5373,10 +5409,12 @@ namespace Manikin.UnityBridge
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTexIsMSDF");
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTexBlendMode");
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTexAlphaMode");
-                    CopyMaterialVectorIfPresent(srcMat, bakerMat, "_Main2ndTexDecalAnimation");
-                    CopyMaterialVectorIfPresent(srcMat, bakerMat, "_Main2ndTexDecalSubParam");
-                    if (bakerMat.HasProperty("_Main2ndTex_ScrollRotate"))
-                        bakerMat.SetVector("_Main2ndTex_ScrollRotate", Vector4.zero);
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTex_Cull");
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTexUVMode");
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main2ndTexIsPolar");
+                    bakerMat.SetVector("_Main2ndTexDecalAnimation", ReadSanitizedDecalAnimation(srcMat, "_Main2ndTexDecalAnimation"));
+                    bakerMat.SetVector("_Main2ndTexDecalSubParam", ReadSanitizedDecalSubParam(srcMat, "_Main2ndTexDecalSubParam"));
+                    bakerMat.SetVector("_Main2ndTex_ScrollRotate", Vector4.zero);
                 }
                 else
                 {
@@ -5401,10 +5439,12 @@ namespace Manikin.UnityBridge
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTexIsMSDF");
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTexBlendMode");
                     CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTexAlphaMode");
-                    CopyMaterialVectorIfPresent(srcMat, bakerMat, "_Main3rdTexDecalAnimation");
-                    CopyMaterialVectorIfPresent(srcMat, bakerMat, "_Main3rdTexDecalSubParam");
-                    if (bakerMat.HasProperty("_Main3rdTex_ScrollRotate"))
-                        bakerMat.SetVector("_Main3rdTex_ScrollRotate", Vector4.zero);
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTex_Cull");
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTexUVMode");
+                    CopyMaterialFloatIfPresent(srcMat, bakerMat, "_Main3rdTexIsPolar");
+                    bakerMat.SetVector("_Main3rdTexDecalAnimation", ReadSanitizedDecalAnimation(srcMat, "_Main3rdTexDecalAnimation"));
+                    bakerMat.SetVector("_Main3rdTexDecalSubParam", ReadSanitizedDecalSubParam(srcMat, "_Main3rdTexDecalSubParam"));
+                    bakerMat.SetVector("_Main3rdTex_ScrollRotate", Vector4.zero);
                 }
                 else
                 {
@@ -5440,24 +5480,91 @@ namespace Manikin.UnityBridge
             }
         }
 
+        private static bool IsNonSurfaceOverlayFilterMaterial(Material mat)
+        {
+            if (mat == null) return true;
+            int rq = mat.renderQueue;
+            if (rq < 3000) return false;
+
+            bool hasPrimarySurfaceTex = false;
+            for (int i = 0; i < SavedMainTexCandidates.Length; i++)
+            {
+                string prop = SavedMainTexCandidates[i];
+                if (mat.HasProperty(prop) && mat.GetTexture(prop) != null)
+                {
+                    hasPrimarySurfaceTex = true;
+                    break;
+                }
+            }
+
+            // Textureless Overlay-queue (renderQueue >= 4000) materials are camera/screen-space
+            // post-process filters (e.g., VR headset darkness spheres, vignette domes, GrabPass fades),
+            // never physical avatar surface geometry.
+            if (rq >= 4000 && !hasPrimarySurfaceTex)
+                return true;
+
+            // Also exclude textureless GrabPass screen-filter shaders in Transparent/Overlay queues (>= 3000).
+            if (!hasPrimarySurfaceTex && mat.shader != null)
+            {
+                int passCount = mat.passCount;
+                for (int p = 0; p < passCount; p++)
+                {
+                    string passName = mat.GetPassName(p);
+                    if (!string.IsNullOrEmpty(passName) &&
+                        string.Equals(passName, "GRABPASS", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private static Vector4 ReadSanitizedDecalAnimation(Material src, string propName)
+        {
+            Vector4 v = (src != null && src.HasProperty(propName))
+                ? src.GetVector(propName)
+                : new Vector4(1f, 1f, 1f, 30f);
+            if (v.x <= 0f) v.x = 1f;
+            if (v.y <= 0f) v.y = 1f;
+            if (v.z <= 0f) v.z = 1f;
+            if (v.w <= 0f) v.w = 30f;
+            return v;
+        }
+
+        private static Vector4 ReadSanitizedDecalSubParam(Material src, string propName)
+        {
+            Vector4 v = (src != null && src.HasProperty(propName))
+                ? src.GetVector(propName)
+                : new Vector4(1f, 1f, 0f, 1f);
+            if (v.x <= 0f) v.x = 1f;
+            if (v.y <= 0f) v.y = 1f;
+            if (v.w == 0f) v.w = 1f;
+            return v;
+        }
+
         private static void CopyMaterialFloatIfPresent(Material src, Material dst, string propName)
         {
-            if (src != null && dst != null && src.HasProperty(propName) && dst.HasProperty(propName))
+            if (src != null && dst != null && src.HasProperty(propName))
                 dst.SetFloat(propName, src.GetFloat(propName));
         }
 
         private static void CopyMaterialVectorIfPresent(Material src, Material dst, string propName)
         {
-            if (src != null && dst != null && src.HasProperty(propName) && dst.HasProperty(propName))
+            if (src != null && dst != null && src.HasProperty(propName))
                 dst.SetVector(propName, src.GetVector(propName));
         }
 
         private static void CopyMaterialScaleOffset(Material src, Material dst, string propName)
         {
-            if (src != null && dst != null && src.HasProperty(propName) && dst.HasProperty(propName))
+            if (src != null && dst != null && src.HasProperty(propName))
             {
-                dst.SetTextureScale(propName, src.GetTextureScale(propName));
-                dst.SetTextureOffset(propName, src.GetTextureOffset(propName));
+                Vector2 scale = src.GetTextureScale(propName);
+                Vector2 offset = src.GetTextureOffset(propName);
+                dst.SetTextureScale(propName, scale);
+                dst.SetTextureOffset(propName, offset);
+                dst.SetVector(propName + "_ST", new Vector4(scale.x, scale.y, offset.x, offset.y));
             }
         }
 

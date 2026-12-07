@@ -260,8 +260,8 @@ public sealed class Stage1OssAndDiagnosticsTests
         Assert.DoesNotContain("IsNonBodySkinMaterialName", retargetCs, StringComparison.Ordinal);
         Assert.DoesNotContain("IsTransientFacialOrPosingLayerName", bridgeCs, StringComparison.Ordinal);
         Assert.Contains("IsTransientFacialOrPosingLayerByCurves", bridgeCs, StringComparison.Ordinal);
-        Assert.Contains("BridgeVersion = 22", bridgeCs, StringComparison.Ordinal);
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Contains("BridgeVersion = 23", bridgeCs, StringComparison.Ordinal);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
     }
 
     [Fact]

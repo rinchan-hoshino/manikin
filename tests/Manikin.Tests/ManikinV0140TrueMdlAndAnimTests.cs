@@ -661,7 +661,7 @@ public sealed class ManikinV0140TrueMdlAndAnimTests
     public void EmbeddedBridgeScript_RestrictsAvatarFallback_ToVrcAvatarDescriptorOnly()
     {
         string code = Manikin.Core.Importers.UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", code, StringComparison.Ordinal);
+        Assert.Contains("public const int BridgeVersion = 23;", code, StringComparison.Ordinal);
         Assert.Contains("No VRChat avatar with VRCAvatarDescriptor found for request.", code, StringComparison.Ordinal);
         Assert.Contains("EditorApplication.quitting += RemoveBridgeReadyMarker;", code, StringComparison.Ordinal);
         Assert.Contains("AssemblyReloadEvents.beforeAssemblyReload += RemoveBridgeReadyMarker;", code, StringComparison.Ordinal);
@@ -1000,9 +1000,9 @@ public sealed class ManikinV0140TrueMdlAndAnimTests
     [Fact]
     public void EmbeddedBridgeScript_V17_MutesTransientBlinkPosingLayers_AndProtectsEyeVisemeAndShrinkBlendShapes()
     {
-        Assert.Equal(22, Manikin.Core.Importers.UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal(23, Manikin.Core.Importers.UnityAutoBakeService.ExpectedBridgeVersion);
         string bridge = Manikin.Core.Importers.UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", bridge, StringComparison.Ordinal);
+        Assert.Contains("public const int BridgeVersion = 23;", bridge, StringComparison.Ordinal);
         Assert.Contains("[\"EyeHeightAsMeters\"] = 1.5f", bridge, StringComparison.Ordinal);
         Assert.Contains("[\"EyeHeightAsPercent\"] = 1f", bridge, StringComparison.Ordinal);
         Assert.Contains("IsTransientFacialOrPosingLayerByCurves", bridge, StringComparison.Ordinal);

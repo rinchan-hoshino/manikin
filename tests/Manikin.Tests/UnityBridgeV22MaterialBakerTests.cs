@@ -18,8 +18,8 @@ public sealed class UnityBridgeV22MaterialBakerTests
     {
         string code = UnityAutoBakeService.LoadEmbeddedBridgeScript();
 
-        Assert.Equal(22, UnityAutoBakeService.ExpectedBridgeVersion);
-        Assert.Contains("public const int BridgeVersion = 22;", code, StringComparison.Ordinal);
+        Assert.Equal(23, UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Contains("public const int BridgeVersion = 23;", code, StringComparison.Ordinal);
 
         // GPU lilToon baker integration (zero compile-time dependency on lilToon assemblies)
         Assert.Contains("Hidden/ltsother_baker", code, StringComparison.Ordinal);
@@ -68,7 +68,7 @@ public sealed class UnityBridgeV22MaterialBakerTests
             Assert.True(updated);
 
             string installed = File.ReadAllText(targetScript, Encoding.UTF8);
-            Assert.Contains("public const int BridgeVersion = 22;", installed, StringComparison.Ordinal);
+            Assert.Contains("public const int BridgeVersion = 23;", installed, StringComparison.Ordinal);
             Assert.Contains("TryBakeLilToonMainOnGpu", installed, StringComparison.Ordinal);
         }
         finally

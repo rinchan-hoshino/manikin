@@ -614,11 +614,11 @@ public sealed class ManikinV12UniversalLightingAndPhysicsTests
     [Fact]
     public void BridgeV12_And_AppVersion090_SupportSubStateMachineDirectBlendTreeAndExplicitMaDefaults()
     {
-        Assert.Equal(22, Manikin.Core.Importers.UnityAutoBakeService.ExpectedBridgeVersion);
-        Assert.Equal("0.15.8", Manikin.Core.Models.AppVersionInfo.GetCurrentAppVersion(typeof(Manikin.Core.Models.AppVersionInfo).Assembly));
+        Assert.Equal(23, Manikin.Core.Importers.UnityAutoBakeService.ExpectedBridgeVersion);
+        Assert.Equal("0.15.9", Manikin.Core.Models.AppVersionInfo.GetCurrentAppVersion(typeof(Manikin.Core.Models.AppVersionInfo).Assembly));
 
         string bridgeCode = Manikin.Core.Importers.UnityAutoBakeService.LoadEmbeddedBridgeScript();
-        Assert.Contains("public const int BridgeVersion = 22;", bridgeCode);
+        Assert.Contains("public const int BridgeVersion = 23;", bridgeCode);
         Assert.Contains("EvaluateInitialAvatarStateWithPlayableGraph", bridgeCode);
         Assert.Contains("ConfigureAvatarOptimizerForManikin", bridgeCode);
         Assert.Contains("ExtractAllConstraints", bridgeCode);
