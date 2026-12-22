@@ -1,6 +1,6 @@
 # Manikin Feature Map
 
-`Manikin` (`v1.0.0`) is a pure-Rust cross-platform desktop workbench (`eframe 0.29` + `wgpu 22`) and CLI that converts VRChat avatars directly from Unity projects (via the official **Unity + VRCSDK3 Avatars** preprocessing auto-bake pipeline) into **Left 4 Dead 2** survivor `.vpk` add-ons—with hardware-accelerated `wgpu` compiled-MDL live preview (DX12 with automatic WARP fallback on Windows, Metal on macOS), 4-language UI (`Auto/En/ZhCn/ZhTw/Ja`), 8×8 survivor voice pack conversion, and zero external Blender, Python, Crowbar, VTFEdit, or `.NET` dependencies.
+`Manikin` (`v1.0.1`) is a pure-Rust cross-platform desktop workbench (`eframe 0.29` + `wgpu 22`) and CLI that converts VRChat avatars directly from Unity projects (via the official **Unity + VRCSDK3 Avatars** preprocessing auto-bake pipeline) into **Left 4 Dead 2** survivor `.vpk` add-ons—with hardware-accelerated `wgpu` compiled-MDL live preview (DX12 with automatic WARP fallback on Windows, Metal on macOS), 4-language UI (`Auto/En/ZhCn/ZhTw/Ja`), 8×8 survivor voice pack conversion, and zero external Blender, Python, Crowbar, VTFEdit, or `.NET` dependencies.
 
 ## Locked Decisions
 
@@ -14,7 +14,7 @@
 
 | Path | Role |
 | :--- | :--- |
-| `Cargo.toml` | Cargo workspace (`v1.0.0`, edition 2021) defining `manikin-i18n`, `manikin-core`, `manikin-cli`, and `manikin-app` with thin LTO + symbol-stripped release profile (`dist/Manikin.zip` ~`12.7 MB`). |
+| `Cargo.toml` | Cargo workspace (`v1.0.1`, edition 2021) defining `manikin-i18n`, `manikin-core`, `manikin-cli`, and `manikin-app` with thin LTO + symbol-stripped release profile (`dist/Manikin.zip` ~`12.7 MB`). |
 | `crates/manikin-i18n/` | Typed 4-language localization crate (`UiLanguage::Auto/En/ZhCn/ZhTw/Ja`, `ResolvedLanguage`, `TrKey`) covering all desktop UI, CLI, diagnostics, retarget, pose, and voice strings, enforced by automated quality gates (zero CJK leakage in `en`, non-empty coverage in all 4 languages, and zero em-dash/semicolon/AI-jargon/legacy-terminology regressions). |
 | `crates/manikin-core/` | Pure-Rust conversion & Source Engine core: embedded L4D2 templates & `UnityBridge` v23, avatar/workspace/portrait/voice models (tri-state `VoiceSelection` + `custom_voice_dir`), MKMB & Unity IPC/YAML/cache importers, 3P/1P skeleton retargeting & PhysBone jiggle pipeline, SMD/VTA/QC/DXT/VTF/VMT/VGUI/VPK emitters, Source Engine MDL/VVD/VTX/ANI/VPK readers & live pose/jiggle/flex/viewmodel evaluators, 8×8 preset + pure-Rust `symphonia` custom voice folder/VDAT/`sound.cache` v5 audio pipeline, Environment Doctor & 6-rule Pre-Flight Diagnostics + addon conflict scanner, and compile-time dual-source auto-updater (GitHub Releases + static JSON manifest). |
 | `crates/manikin-cli/` | Headless CLI (`manikin-cli.exe`) supporting `env`/`environment`/`doctor`, `inspect`, and `convert` (single survivor & `--survivor all` 8-pack batch) with `--lang`, `--json`, `--voice-preset`, `--custom-voice-dir`, `--portrait-bg`, `--skip-compile`, and `--install`. |

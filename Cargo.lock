@@ -1605,7 +1605,7 @@ dependencies = [
 
 [[package]]
 name = "manikin-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bytemuck",
  "eframe",
@@ -1625,7 +1625,7 @@ dependencies = [
 
 [[package]]
 name = "manikin-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "glam",
  "manikin-core",
@@ -1637,7 +1637,7 @@ dependencies = [
 
 [[package]]
 name = "manikin-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "byteorder",
  "crc32fast",
@@ -1657,7 +1657,7 @@ dependencies = [
 
 [[package]]
 name = "manikin-i18n"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
 ]
