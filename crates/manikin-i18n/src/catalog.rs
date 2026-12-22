@@ -1396,10 +1396,10 @@ const fn entry(key: TrKey) -> (&'static str, &'static str, &'static str, &'stati
             "VRChat アバターには通常 Unity 2022.3.22f1 が必要です。失敗する場合は 2022.3 を指定してください。",
         ),
         TrKey::EnvUnityMissingSummary => (
-            "Unity 2022.3 not detected (not needed for .manikin.zip bundles)",
-            "未检测到 Unity 2022.3（仅打开 .manikin.zip / .vpk 时不需要）",
-            "未偵測到 Unity 2022.3（僅開啟 .manikin.zip / .vpk 時不需要）",
-            "Unity 2022.3 が未検出です（.manikin.zip 利用時は不要）",
+            "Unity 2022.3 not detected",
+            "未检测到 Unity 2022.3",
+            "未偵測到 Unity 2022.3",
+            "Unity 2022.3 が未検出です",
         ),
         TrKey::EnvUnityMissingDetail => (
             "Install Unity 2022.3.22f1 via Unity Hub or VCC to open VRChat Unity projects directly, or locate Unity.exe manually.",
@@ -3063,7 +3063,7 @@ const fn entry(key: TrKey) -> (&'static str, &'static str, &'static str, &'stati
         TrKey::CliConvertUsage => (
             "Usage: manikin convert <input> --survivor <zoey|nick|rochelle|coach|ellis|bill|francis|louis|all> --out <output.vpk|output-dir> [options]\n\
 Options:\n\
-  --input, -i <path>                        Input avatar (.manikin.zip, manifest.json, or Unity project dir)\n\
+  --input, -i <path>                        Input VRChat Unity project directory\n\
   --out, --output, -o <path>                Output VPK path (or output directory / <prefix>.vpk for --survivor all)\n\
   --survivor, -s <name|all>                 Target survivor or 'all' for 8-pack batch export\n\
   --entry, -e, --avatar <id|index|name>     Select specific avatar inside a Unity project directory\n\
@@ -3105,7 +3105,7 @@ Options:\n\
   --lang <auto|en|zh-CN|zh-TW|ja>           CLI output language",
             "用法：manikin convert <输入> --survivor <zoey|nick|rochelle|coach|ellis|bill|francis|louis|all> --out <输出.vpk|输出目录> [选项]\n\
 选项：\n\
-  --input, -i <路径>                        输入角色（.manikin.zip、manifest.json 或 Unity 工程目录）\n\
+  --input, -i <路径>                        输入 VRChat Unity 工程目录\n\
   --out, --output, -o <路径>                输出 VPK 路径（--survivor all 时为输出目录或 <前缀>.vpk）\n\
   --survivor, -s <名称|all>                 目标幸存者，或填 all 批量导出 8 人包\n\
   --entry, -e, --avatar <id|序号|名称>      选择 Unity 工程目录内的指定角色\n\
@@ -3147,7 +3147,7 @@ Options:\n\
   --lang <auto|en|zh-CN|zh-TW|ja>           命令行输出语言",
             "用法：manikin convert <輸入> --survivor <zoey|nick|rochelle|coach|ellis|bill|francis|louis|all> --out <輸出.vpk|輸出目錄> [選項]\n\
 選項：\n\
-  --input, -i <路徑>                        輸入角色（.manikin.zip、manifest.json 或 Unity 專案目錄）\n\
+  --input, -i <路徑>                        輸入 VRChat Unity 專案目錄\n\
   --out, --output, -o <路徑>                輸出 VPK 路徑（--survivor all 時為輸出目錄或 <前綴>.vpk）\n\
   --survivor, -s <名稱|all>                 目標倖存者，或填 all 批次匯出 8 人包\n\
   --entry, -e, --avatar <id|序號|名稱>      選擇 Unity 專案目錄內的指定角色\n\
@@ -3189,7 +3189,7 @@ Options:\n\
   --lang <auto|en|zh-CN|zh-TW|ja>           命令列輸出語言",
             "使用方法: manikin convert <入力> --survivor <zoey|nick|rochelle|coach|ellis|bill|francis|louis|all> --out <出力.vpk|出力ディレクトリ> [オプション]\n\
 オプション:\n\
-  --input, -i <パス>                        入力アバター（.manikin.zip / manifest.json / Unity プロジェクト）\n\
+  --input, -i <パス>                        入力 VRChat Unity プロジェクトディレクトリ\n\
   --out, --output, -o <パス>                出力 VPK パス（--survivor all の場合は出力先ディレクトリまたは <接頭辞>.vpk）\n\
   --survivor, -s <名前|all>                 対象サバイバー、または 8 人一括出力の 'all'\n\
   --entry, -e, --avatar <id|番号|名前>      Unity プロジェクト内の対象アバターを指定\n\

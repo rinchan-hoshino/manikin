@@ -37,7 +37,6 @@ namespace Manikin.UnityBridge
     [InitializeOnLoad]
     public static class ManikinBakedExporter
     {
-        private const string MenuPath = "Tools/Manikin/Export Baked Avatar (.manikin)";
         public const int BridgeVersion = 23;
         private const int ManifestVersion = 3;
         private const int MeshBinaryVersion = 2;
@@ -719,56 +718,6 @@ namespace Manikin.UnityBridge
                 cur = cur.parent;
             }
             return string.Join("/", parts);
-        }
-
-        [MenuItem(MenuPath, false, 100)]
-        public static void ExportSelectedAvatar()
-        {
-            GameObject sourceRoot = ResolveTargetAvatarRoot();
-            if (sourceRoot == null)
-            {
-                EditorUtility.DisplayDialog(
-                    "Manikin Exporter",
-                    "请先在 Hierarchy 窗口中选中要导出的 VRChat 角色根节点（包含 Animator 或 VRC Avatar Descriptor）。",
-                    "确定");
-                return;
-            }
-
-            string safeName = SanitizeFileName(sourceRoot.name);
-            string defaultDir = EditorPrefs.GetString("Manikin.LastExportDir", Environment.GetFolderPath(Environment.SpecialFolder.Desktop));
-            string savePath = EditorUtility.SaveFilePanel(
-                "导出 Manikin 编译烘焙包 (.manikin.zip)",
-                defaultDir,
-                safeName + ".manikin.zip",
-                "zip");
-
-            if (string.IsNullOrEmpty(savePath))
-                return;
-
-            string dir = Path.GetDirectoryName(savePath);
-            if (!string.IsNullOrEmpty(dir))
-                EditorPrefs.SetString("Manikin.LastExportDir", dir);
-
-            try
-            {
-                EditorUtility.DisplayProgressBar("Manikin Exporter", "正在克隆角色并运行 NDMF 非破坏管线...", 0.15f);
-                ExportAvatarToBundle(sourceRoot, savePath, showProgressBar: true);
-                EditorUtility.ClearProgressBar();
-                EditorUtility.DisplayDialog(
-                    "Manikin Exporter",
-                    "烘焙导出成功！\n\n已保存到:\n" + savePath + "\n\n直接拖入 Manikin 即可所见即所得转换为 L4D2 幸存者 Mod。",
-                    "太棒了");
-            }
-            catch (Exception ex)
-            {
-                EditorUtility.ClearProgressBar();
-                Exception rootEx = UnwrapException(ex);
-                Debug.LogException(rootEx);
-                EditorUtility.DisplayDialog(
-                    "Manikin Exporter",
-                    "导出失败: " + FormatExceptionSummary(ex) + "\n\n详情请查看 Unity Console。",
-                    "确定");
-            }
         }
 
         public static void ExportAvatarToBundle(GameObject sourceRoot, string outputZipPath, bool showProgressBar = false)

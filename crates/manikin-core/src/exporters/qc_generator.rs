@@ -25,7 +25,7 @@ use crate::models::{
     AttachmentTemplate, ConvertOptions, PartExportMode, SmdBone, SmdSkeletonParser, SurvivorId,
     SurvivorTemplateInfo,
 };
-use crate::source_engine::is_viewmodel_helper_bone_name;
+use crate::retarget::viewmodel::is_universal_vm_arm_bone;
 
 /// Result paths and statistics returned by `QcGenerator::generate_with_companion_and_shim`.
 #[derive(Debug, Clone)]
@@ -867,10 +867,7 @@ impl QcGenerator {
             let mut seen_bone_merge: HashSet<String> = HashSet::new();
             for bone in &model.viewmodel_skeleton {
                 let lower = bone.name.to_ascii_lowercase();
-                if lower.starts_with("valvebiped.")
-                    && !is_viewmodel_helper_bone_name(&lower)
-                    && seen_bone_merge.insert(lower)
-                {
+                if is_universal_vm_arm_bone(&bone.name) && seen_bone_merge.insert(lower) {
                     let _ = writeln!(sb, "$BoneMerge \"{}\"", bone.name);
                 }
             }
@@ -1761,15 +1758,27 @@ mod tests {
             assert!(vm_qc.contains(&format!("$ModelName \"{}\"", model.survivor.v_arms_model_path)));
             assert!(vm_qc.contains("$Body \"arms\" \"v_arms.smd\""));
             assert!(vm_qc.contains("$Sequence \"idle\" \"v_arms.smd\" fps 30"));
+            let mut vm_bonemerge_count = 0usize;
             for line in vm_qc.lines() {
                 if let Some(rest) = line.strip_prefix("$BoneMerge \"") {
                     let bone_name = rest.trim_end_matches('"');
+                    vm_bonemerge_count += 1;
                     assert!(
-                        !is_viewmodel_helper_bone_name(&bone_name.to_ascii_lowercase()),
+                        is_universal_vm_arm_bone(bone_name),
+                        "{kind:?} v_arms QC must only emit $BoneMerge for the 36 universal arm/hand/finger bones, found '{bone_name}'"
+                    );
+                    assert!(
+                        !crate::source_engine::is_viewmodel_helper_bone_name(
+                            &bone_name.to_ascii_lowercase()
+                        ),
                         "{kind:?} v_arms QC must never emit $BoneMerge for non-core helper bone '{bone_name}'"
                     );
                 }
             }
+            assert_eq!(
+                vm_bonemerge_count, 36,
+                "{kind:?} v_arms QC must emit exactly 36 universal $BoneMerge bones"
+            );
         }
     }
 

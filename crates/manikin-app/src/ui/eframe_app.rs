@@ -190,9 +190,7 @@ impl EframeStudioHost {
                     &mut self.app.wb.options.portrait_settings,
                 );
             }
-            _ => {
-                self.app.wb.trigger_import_avatar(path, None, false);
-            }
+            _ => {}
         }
     }
 

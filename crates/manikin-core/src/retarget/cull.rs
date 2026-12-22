@@ -1112,8 +1112,8 @@ pub fn sum_weight_on_set(v: &RetargetedVertex, bone_ids: &HashSet<i32>) -> f32 {
     sum
 }
 
-/// Returns `true` when `v` has `>= 0.5` total weight on `arm_bones` and `>= 0.25` on
-/// `strict_arm_bones`.
+/// Returns `true` when `v` has `>= 0.50` total weight on `arm_bones` and `>= 0.50` on
+/// `strict_arm_bones` (excluding clavicle/torso/head-dominated shoulder vertices).
 #[inline]
 pub fn is_arm_vertex(
     v: &RetargetedVertex,
@@ -1121,11 +1121,11 @@ pub fn is_arm_vertex(
     strict_arm_bones: &HashSet<i32>,
 ) -> bool {
     let arm_w = sum_weight_on_set(v, arm_bones);
-    if arm_w < 0.5 {
+    if arm_w < 0.50 {
         return false;
     }
     let strict_w = sum_weight_on_set(v, strict_arm_bones);
-    strict_w >= 0.25
+    strict_w >= 0.50
 }
 
 /// Partitions `triangles` into connected topological shells using Union-Find with `0.002"` spatial
@@ -1710,7 +1710,7 @@ pub fn cap_proximal_arm_open_boundaries(
                 let (va, vb, tri_center_uv) = half_edge_samples[&(ka, kb)];
                 let t_a = (va.position - upper_pos).dot(axis) / upper_len;
                 let t_b = (vb.position - upper_pos).dot(axis) / upper_len;
-                if t_a >= 0.45 || t_b >= 0.45 {
+                if t_a >= 0.35 || t_b >= 0.35 {
                     continue;
                 }
 

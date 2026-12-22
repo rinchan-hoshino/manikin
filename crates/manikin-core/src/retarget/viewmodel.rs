@@ -174,56 +174,41 @@ pub fn build_first_person_arms_mesh(
 
     let mut arm_bone_ids: HashSet<i32> = HashSet::new();
     let mut strict_arm_bone_ids: HashSet<i32> = HashSet::new();
+    let mut clavicle_bone_ids: HashSet<i32> = HashSet::new();
     let mut distal_arm_bone_ids: HashSet<i32> = HashSet::new();
     let mut world_to_vm_bone: HashMap<i32, i32> = HashMap::new();
     let mut world_to_vm_dqs: HashMap<i32, VmBoneDqsTransform> = HashMap::new();
     let mut bone_scale_x_cache: HashMap<String, (f32, f32)> = HashMap::new();
 
-    // First pass: map core arm bones (Clavicle, UpperArm, Forearm, Hand, Finger*) with
-    // segment-proportional rest-pose pre-scaling + SE(3) rigid DQS alignment.
-    // Fold L_Clavicle / R_Clavicle directly into L_UpperArm / R_UpperArm so all v_arms vertices
-    // bind strictly to the 36 universal ValveBiped arm/finger bones.
+    // First pass: map strictly the 36 universal ValveBiped arm/hand/finger bones (UpperArm,
+    // Forearm, Hand, Finger*) with segment-proportional rest-pose pre-scaling + SE(3) rigid DQS
+    // alignment. Clavicle and helper bones are folded in the Second pass reusing their target
+    // core bone's DQS transform so Clavicle rest/animation deltas never offset UpperArm geometry.
     for wb in world_skeleton {
         let lower = wb.name.to_ascii_lowercase();
         // Never bind visible v_arms geometry onto non-core helper/twist bones that third-party
         // Workshop weapons frequently omit or rename.
-        if is_viewmodel_helper_bone_name(&lower) {
+        if is_viewmodel_helper_bone_name(&lower) || !is_universal_vm_arm_bone(&wb.name) {
             continue;
         }
-        let is_clavicle = lower.contains("_clavicle");
         let is_upper_arm = lower.contains("_upperarm");
         let is_forearm = lower.contains("_forearm");
         let is_hand = lower.contains("_hand");
         let is_finger = lower.contains("_finger");
 
-        if !is_clavicle && !is_upper_arm && !is_forearm && !is_hand && !is_finger {
+        if !is_upper_arm && !is_forearm && !is_hand && !is_finger {
             continue;
         }
         let Some(vmb) = find_bone_by_name(viewmodel_skeleton, &vm_by_name, &wb.name) else {
             continue;
         };
-
-        let target_vm_bone_id = if is_clavicle {
-            let upper_name = replace_ascii_case_insensitive(&wb.name, "_Clavicle", "_UpperArm");
-            let Some(vm_upper) = find_bone_by_name(viewmodel_skeleton, &vm_by_name, &upper_name)
-            else {
-                continue;
-            };
-            if !is_universal_vm_arm_bone(&vm_upper.name) {
-                continue;
-            }
-            vm_upper.id
-        } else {
-            if !is_universal_vm_arm_bone(&vmb.name) {
-                continue;
-            }
-            vmb.id
-        };
+        if !is_universal_vm_arm_bone(&vmb.name) {
+            continue;
+        }
+        let target_vm_bone_id = vmb.id;
 
         arm_bone_ids.insert(wb.id);
-        if !is_clavicle {
-            strict_arm_bone_ids.insert(wb.id);
-        }
+        strict_arm_bone_ids.insert(wb.id);
         if is_forearm || is_hand || is_finger {
             distal_arm_bone_ids.insert(wb.id);
         }
@@ -441,14 +426,36 @@ pub fn build_first_person_arms_mesh(
         }
     }
 
-    // Second pass: fold `_Ulna` and all non-core forearm/wrist/thumb helper bones directly into
-    // universal `ValveBiped` core arm bones (`Forearm` or `Hand`) so third-party Workshop weapons
-    // lacking helper bones never pull vertices toward the near plane or origin.
+    // Second pass: fold L/R_Clavicle into L/R_UpperArm reusing UpperArm's DQS transform (never
+    // vm_Clavicle.world_matrix), and fold `_Ulna` plus all non-core forearm/wrist/thumb helper
+    // bones directly into universal `ValveBiped` core arm bones (`Forearm` or `Hand`) so
+    // third-party Workshop weapons lacking helper bones or applying aggressive clavicle twists
+    // never pull vertices toward the near plane or origin.
     for wb in world_skeleton {
         if world_to_vm_bone.contains_key(&wb.id) {
             continue;
         }
         let lower = wb.name.to_ascii_lowercase();
+        if lower.contains("_clavicle") {
+            let upper_name = replace_ascii_case_insensitive(&wb.name, "_Clavicle", "_UpperArm");
+            let (Some(wb_upper), Some(vm_upper)) = (
+                find_bone_by_name(world_skeleton, &world_by_name, &upper_name),
+                find_bone_by_name(viewmodel_skeleton, &vm_by_name, &upper_name),
+            ) else {
+                continue;
+            };
+            if !is_universal_vm_arm_bone(&vm_upper.name) {
+                continue;
+            }
+            let Some(&upper_dqs) = world_to_vm_dqs.get(&wb_upper.id) else {
+                continue;
+            };
+            arm_bone_ids.insert(wb.id);
+            clavicle_bone_ids.insert(wb.id);
+            world_to_vm_bone.insert(wb.id, vm_upper.id);
+            world_to_vm_dqs.insert(wb.id, upper_dqs);
+            continue;
+        }
         if !is_viewmodel_helper_bone_name(&lower) {
             continue;
         }
@@ -536,10 +543,63 @@ pub fn build_first_person_arms_mesh(
         best
     };
 
+    let has_l_axis = match (w_l_upper, w_l_forearm) {
+        (Some(u), Some(f)) => f.world_position().distance_squared(u.world_position()) > 1e-4,
+        _ => false,
+    };
+    let l_upper_pos = if has_l_axis {
+        w_l_upper.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
+    } else {
+        Vec3::ZERO
+    };
+    let l_forearm_pos = if has_l_axis {
+        w_l_forearm.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
+    } else {
+        Vec3::ZERO
+    };
+    let l_hand_pos = w_l_hand.map(SmdBone::world_position).unwrap_or(l_forearm_pos);
+    let l_upper_len = if has_l_axis {
+        l_forearm_pos.distance(l_upper_pos)
+    } else {
+        1.0
+    };
+    let l_upper_dir = if has_l_axis {
+        (l_forearm_pos - l_upper_pos) / l_upper_len
+    } else {
+        Vec3::X
+    };
+
+    let has_r_axis = match (w_r_upper, w_r_forearm) {
+        (Some(u), Some(f)) => f.world_position().distance_squared(u.world_position()) > 1e-4,
+        _ => false,
+    };
+    let r_upper_pos = if has_r_axis {
+        w_r_upper.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
+    } else {
+        Vec3::ZERO
+    };
+    let r_forearm_pos = if has_r_axis {
+        w_r_forearm.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
+    } else {
+        Vec3::ZERO
+    };
+    let r_hand_pos = w_r_hand.map(SmdBone::world_position).unwrap_or(r_forearm_pos);
+    let r_upper_len = if has_r_axis {
+        r_forearm_pos.distance(r_upper_pos)
+    } else {
+        1.0
+    };
+    let r_upper_dir = if has_r_axis {
+        (r_forearm_pos - r_upper_pos) / r_upper_len
+    } else {
+        Vec3::X
+    };
+
     let core_arm_bone_ids: HashSet<i32> = strict_arm_bone_ids.clone();
 
     // Third pass: map only tight non-PhysBone auxiliary children under UpperArm / Forearm / Ulna /
-    // Hand / Finger* (within 3.5" of the arm bone axis; exclude VRCPhysBone chains & tags/ribbons).
+    // Hand / Finger* (within 2.75" of the arm bone axis and strictly distal to UpperArm t >= 0.0;
+    // exclude VRCPhysBone chains, behind-shoulder pauldrons/capes, and tags/ribbons).
     for wb in world_skeleton {
         if world_to_vm_bone.contains_key(&wb.id) {
             continue;
@@ -593,8 +653,16 @@ pub fn build_first_person_arms_mesh(
             .name
             .to_ascii_lowercase()
             .contains("_l_");
+        let aux_t = if is_left_aux {
+            has_l_axis.then(|| (wb.world_position() - l_upper_pos).dot(l_upper_dir) / l_upper_len)
+        } else {
+            has_r_axis.then(|| (wb.world_position() - r_upper_pos).dot(r_upper_dir) / r_upper_len)
+        };
+        if aux_t.is_some_and(|t| t < 0.0) {
+            continue;
+        }
         let radial_dist = min_dist_to_arm_segments(wb.world_position(), is_left_aux);
-        if radial_dist.is_finite() && radial_dist > 3.5 {
+        if radial_dist.is_finite() && radial_dist > 2.75 {
             continue;
         }
 
@@ -679,58 +747,6 @@ pub fn build_first_person_arms_mesh(
         }
     }
 
-    let has_l_axis = match (w_l_upper, w_l_forearm) {
-        (Some(u), Some(f)) => f.world_position().distance_squared(u.world_position()) > 1e-4,
-        _ => false,
-    };
-    let l_upper_pos = if has_l_axis {
-        w_l_upper.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
-    } else {
-        Vec3::ZERO
-    };
-    let l_forearm_pos = if has_l_axis {
-        w_l_forearm.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
-    } else {
-        Vec3::ZERO
-    };
-    let l_hand_pos = w_l_hand.map(SmdBone::world_position).unwrap_or(l_forearm_pos);
-    let l_upper_len = if has_l_axis {
-        l_forearm_pos.distance(l_upper_pos)
-    } else {
-        1.0
-    };
-    let l_upper_dir = if has_l_axis {
-        (l_forearm_pos - l_upper_pos) / l_upper_len
-    } else {
-        Vec3::X
-    };
-
-    let has_r_axis = match (w_r_upper, w_r_forearm) {
-        (Some(u), Some(f)) => f.world_position().distance_squared(u.world_position()) > 1e-4,
-        _ => false,
-    };
-    let r_upper_pos = if has_r_axis {
-        w_r_upper.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
-    } else {
-        Vec3::ZERO
-    };
-    let r_forearm_pos = if has_r_axis {
-        w_r_forearm.map(SmdBone::world_position).unwrap_or(Vec3::ZERO)
-    } else {
-        Vec3::ZERO
-    };
-    let r_hand_pos = w_r_hand.map(SmdBone::world_position).unwrap_or(r_forearm_pos);
-    let r_upper_len = if has_r_axis {
-        r_forearm_pos.distance(r_upper_pos)
-    } else {
-        1.0
-    };
-    let r_upper_dir = if has_r_axis {
-        (r_forearm_pos - r_upper_pos) / r_upper_len
-    } else {
-        Vec3::X
-    };
-
     let is_proximal_shoulder_vertex = |v: &RetargetedVertex, is_left_side: bool| -> bool {
         if sum_weight_on_set(v, &distal_arm_bone_ids) >= 0.35 {
             return false;
@@ -740,7 +756,7 @@ pub fn build_first_person_arms_mesh(
                 return false;
             }
             let t = (v.position - l_upper_pos).dot(l_upper_dir) / l_upper_len;
-            if t >= -0.35 {
+            if t >= 0.02 {
                 return false;
             }
             let d_upper_sq = v.position.distance_squared(l_upper_pos);
@@ -756,7 +772,7 @@ pub fn build_first_person_arms_mesh(
                 return false;
             }
             let t = (v.position - r_upper_pos).dot(r_upper_dir) / r_upper_len;
-            if t >= -0.35 {
+            if t >= 0.02 {
                 return false;
             }
             let d_upper_sq = v.position.distance_squared(r_upper_pos);
@@ -792,11 +808,13 @@ pub fn build_first_person_arms_mesh(
     let right_vm_forearm =
         build_viewmodel_forearm_twist_spec(viewmodel_skeleton, &vm_by_name, "ValveBiped.Bip01_R_");
 
-    // Build side & distal sets in viewmodel bone space for glove/sleeve/cap stages
+    // Build side, distal, and hand/finger sets in viewmodel bone space for post-DQS
+    // anti-occlusion guard and glove/sleeve/cap stages.
     let mut left_vm_ids: HashSet<i32> = HashSet::new();
     let mut right_vm_ids: HashSet<i32> = HashSet::new();
     let mut left_distal_vm_ids: HashSet<i32> = HashSet::new();
     let mut right_distal_vm_ids: HashSet<i32> = HashSet::new();
+    let mut hand_finger_vm_ids: HashSet<i32> = HashSet::new();
     for vmb in viewmodel_skeleton {
         let lower = vmb.name.to_ascii_lowercase();
         let is_l = lower.contains("_l_");
@@ -810,6 +828,10 @@ pub fn build_first_person_arms_mesh(
             right_vm_ids.insert(vmb.id);
         }
 
+        if lower.contains("_hand") || lower.contains("_finger") {
+            hand_finger_vm_ids.insert(vmb.id);
+        }
+
         let is_distal = lower.contains("_hand")
             || lower.contains("_finger")
             || lower.contains("_driven_ulna");
@@ -821,6 +843,25 @@ pub fn build_first_person_arms_mesh(
             }
         }
     }
+
+    // Viewmodel-space upper-arm and forearm axes for post-DQS anti-occlusion guard
+    let build_vm_side_axes = |prefix: &str| -> Option<(Vec3, Vec3, f32, Vec3, Vec3, f32)> {
+        let vm_u = find_bone_by_name(viewmodel_skeleton, &vm_by_name, &format!("{prefix}UpperArm"))?;
+        let vm_f = find_bone_by_name(viewmodel_skeleton, &vm_by_name, &format!("{prefix}Forearm"))?;
+        let vm_h = find_bone_by_name(viewmodel_skeleton, &vm_by_name, &format!("{prefix}Hand"))?;
+        let u_pos = vm_u.world_position();
+        let f_pos = vm_f.world_position();
+        let u_raw = f_pos - u_pos;
+        let f_raw = vm_h.world_position() - f_pos;
+        let u_len = u_raw.length();
+        let f_len = f_raw.length();
+        if u_len < 1e-3 || f_len < 1e-3 {
+            return None;
+        }
+        Some((u_pos, u_raw / u_len, u_len, f_pos, f_raw / f_len, f_len))
+    };
+    let left_vm_axes = build_vm_side_axes("ValveBiped.Bip01_L_");
+    let right_vm_axes = build_vm_side_axes("ValveBiped.Bip01_R_");
 
     let source_parts = match preferred_bare_body_parts {
         Some(bare) if !bare.is_empty() => bare,
@@ -851,9 +892,16 @@ pub fn build_first_person_arms_mesh(
                 let v2 = &part.vertices[i + 2];
                 i += 3;
 
-                if sum_weight_on_set(v0, &torso_head_bone_ids) > 0.35
-                    || sum_weight_on_set(v1, &torso_head_bone_ids) > 0.35
-                    || sum_weight_on_set(v2, &torso_head_bone_ids) > 0.35
+                if sum_weight_on_set(v0, &torso_head_bone_ids) > 0.15
+                    || sum_weight_on_set(v1, &torso_head_bone_ids) > 0.15
+                    || sum_weight_on_set(v2, &torso_head_bone_ids) > 0.15
+                {
+                    continue;
+                }
+
+                if sum_weight_on_set(v0, &clavicle_bone_ids) > 0.45
+                    || sum_weight_on_set(v1, &clavicle_bone_ids) > 0.45
+                    || sum_weight_on_set(v2, &clavicle_bone_ids) > 0.45
                 {
                     continue;
                 }
@@ -932,6 +980,31 @@ pub fn build_first_person_arms_mesh(
                     + sum_weight_on_set(&rv1, &right_vm_ids)
                     + sum_weight_on_set(&rv2, &right_vm_ids);
                 let is_left = l_w >= r_w;
+
+                // Post-DQS view-space geometric anti-occlusion guard:
+                // 1. Discard triangles with any non-distal vertex behind vm_UpperArm (t < -0.02)
+                //    so behind-shoulder sleeves/deltoids never sweep into the 51-deg near plane.
+                // 2. Discard triangles with any non-hand/finger vertex (hand_finger_w < 0.25)
+                //    hanging past the wrist (t_vm_forearm > 1.12), trimming furisode/long cuffs.
+                let vm_axes = if is_left { left_vm_axes } else { right_vm_axes };
+                if let Some((u_pos, u_axis, u_len, f_pos, f_axis, f_len)) = vm_axes {
+                    let side_distal_ids = if is_left {
+                        &left_distal_vm_ids
+                    } else {
+                        &right_distal_vm_ids
+                    };
+                    let violates_vm_bounds = [&rv0, &rv1, &rv2].into_iter().any(|rv| {
+                        let t_vm_upper = (rv.position - u_pos).dot(u_axis) / u_len;
+                        if sum_weight_on_set(rv, side_distal_ids) < 0.35 && t_vm_upper < -0.02 {
+                            return true;
+                        }
+                        let t_vm_forearm = (rv.position - f_pos).dot(f_axis) / f_len;
+                        sum_weight_on_set(rv, &hand_finger_vm_ids) < 0.25 && t_vm_forearm > 1.12
+                    });
+                    if violates_vm_bounds {
+                        continue;
+                    }
+                }
 
                 collected_tris.push(VmArmTriangle {
                     material_index: sm.material_index,
@@ -1347,10 +1420,6 @@ fn replace_ascii_case_insensitive(haystack: &str, needle: &str, replacement: &st
 
 fn get_primary_arm_child_name(bone_name: &str) -> Option<String> {
     let lower = bone_name.to_ascii_lowercase();
-    if lower.ends_with("_clavicle") {
-        let prefix = &bone_name[..bone_name.len() - "_clavicle".len()];
-        return Some(format!("{prefix}_UpperArm"));
-    }
     if lower.ends_with("_upperarm") {
         let prefix = &bone_name[..bone_name.len() - "_upperarm".len()];
         return Some(format!("{prefix}_Forearm"));
@@ -2140,6 +2209,524 @@ mod tests {
                 helper_weight_sum.abs() <= 1e-6,
                 "{survivor:?} v_arms output must have 0.0 total weight on non-core helper bones, got {helper_weight_sum}"
             );
+        }
+    }
+
+    #[test]
+    fn custom_animated_katana_and_awp_prevent_1p_occlusion_clavicle_leak_and_wrist_capping() {
+        use crate::exporters::{QcGenerator, RetargetedModel};
+        use crate::source_engine::{
+            SourceMdlArchive, SourceMdlBone, SourceWeaponMesh, SourceWeaponVertex, StudioProcType,
+            ViewmodelActionKind, ViewmodelPreviewEvaluator, ViewmodelWeaponKind,
+        };
+        use glam::Quat;
+
+        fn push_tube_along_axis(
+            verts: &mut Vec<RetargetedVertex>,
+            origin: Vec3,
+            axis: Vec3,
+            t0: f32,
+            t1: f32,
+            seg_len: f32,
+            radius: f32,
+            sides: usize,
+            bone_id: i32,
+        ) {
+            let ref_up = if axis.z.abs() < 0.9 { Vec3::Z } else { Vec3::Y };
+            let u = axis.cross(ref_up).normalize();
+            let v = axis.cross(u).normalize();
+            let mk = |pos: Vec3, nrm: Vec3| RetargetedVertex {
+                position: pos,
+                normal: nrm,
+                uv: Vec2::new(0.5, 0.5),
+                link_count: 1,
+                bone0: bone_id,
+                weight0: 1.0,
+                ..RetargetedVertex::default()
+            };
+            let c0 = origin + axis * (t0 * seg_len);
+            let c1 = origin + axis * (t1 * seg_len);
+            for i in 0..sides {
+                let a0 = (i as f32 / sides as f32) * std::f32::consts::TAU;
+                let a1 = (((i + 1) % sides) as f32 / sides as f32) * std::f32::consts::TAU;
+                let d0 = u * a0.cos() + v * a0.sin();
+                let d1 = u * a1.cos() + v * a1.sin();
+                let p00 = mk(c0 + d0 * radius, d0);
+                let p01 = mk(c0 + d1 * radius, d1);
+                let p10 = mk(c1 + d0 * radius, d0);
+                let p11 = mk(c1 + d1 * radius, d1);
+                verts.extend_from_slice(&[p00, p10, p11, p00, p11, p01]);
+            }
+        }
+
+        fn make_mdl_bone(
+            id: i32,
+            name: &str,
+            parent_id: i32,
+            pos: Vec3,
+            rot: Quat,
+        ) -> SourceMdlBone {
+            SourceMdlBone {
+                id,
+                name: name.to_owned(),
+                parent_id,
+                local_position: pos,
+                local_quaternion: rot,
+                local_euler: Vec3::ZERO,
+                pos_scale: Vec3::ONE,
+                rot_scale: Vec3::ONE,
+                pose_to_bone: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+                q_alignment: Quat::IDENTITY,
+                flags: 0,
+                proc_type: StudioProcType::NONE,
+                quat_interp: None,
+                axis_interp: None,
+                jiggle_bone: None,
+            }
+        }
+
+        fn build_custom_weapon_archive(
+            clavicle_twist_l: Quat,
+            clavicle_twist_r: Quat,
+            l_upper_pos: Vec3,
+            l_upper_rot: Quat,
+            l_forearm_pos: Vec3,
+            l_forearm_rot: Quat,
+            l_hand_pos: Vec3,
+            l_hand_rot: Quat,
+            r_upper_pos: Vec3,
+            r_upper_rot: Quat,
+            r_forearm_pos: Vec3,
+            r_forearm_rot: Quat,
+            r_hand_pos: Vec3,
+            r_hand_rot: Quat,
+        ) -> SourceMdlArchive {
+            let mut mdl = vec![0u8; 408];
+            mdl[0..4].copy_from_slice(b"IDST");
+            mdl[4..8].copy_from_slice(&48i32.to_le_bytes());
+            let mdl_len = mdl.len() as i32;
+            mdl[76..80].copy_from_slice(&mdl_len.to_le_bytes());
+            let mut archive = SourceMdlArchive::parse(mdl, None).unwrap();
+
+            // Custom-animated third-party weapon with aggressive Clavicle rotation/offset
+            // plus raised UpperArm/Forearm/Hand in front of the 51-deg camera.
+            archive.bones = vec![
+                make_mdl_bone(0, "ValveBiped.Camera", -1, Vec3::ZERO, Quat::IDENTITY),
+                make_mdl_bone(
+                    1,
+                    "ValveBiped.Bip01_L_Clavicle",
+                    0,
+                    Vec3::new(0.1, 1.5, 0.2),
+                    clavicle_twist_l,
+                ),
+                make_mdl_bone(2, "ValveBiped.Bip01_L_UpperArm", 0, l_upper_pos, l_upper_rot),
+                make_mdl_bone(
+                    3,
+                    "ValveBiped.Bip01_L_Forearm",
+                    0,
+                    l_forearm_pos,
+                    l_forearm_rot,
+                ),
+                make_mdl_bone(4, "ValveBiped.Bip01_L_Hand", 0, l_hand_pos, l_hand_rot),
+                make_mdl_bone(
+                    5,
+                    "ValveBiped.Bip01_R_Clavicle",
+                    0,
+                    Vec3::new(0.1, -1.5, 0.2),
+                    clavicle_twist_r,
+                ),
+                make_mdl_bone(6, "ValveBiped.Bip01_R_UpperArm", 0, r_upper_pos, r_upper_rot),
+                make_mdl_bone(
+                    7,
+                    "ValveBiped.Bip01_R_Forearm",
+                    0,
+                    r_forearm_pos,
+                    r_forearm_rot,
+                ),
+                make_mdl_bone(8, "ValveBiped.Bip01_R_Hand", 0, r_hand_pos, r_hand_rot),
+                make_mdl_bone(
+                    9,
+                    "ValveBiped.weapon_bone",
+                    8,
+                    Vec3::new(2.0, 0.0, 0.5),
+                    Quat::IDENTITY,
+                ),
+            ];
+            archive
+        }
+
+        let dummy_weapon_mesh = SourceWeaponMesh {
+            name: "v_custom_workshop_weapon".to_owned(),
+            attachment_bone_name: "ValveBiped.weapon_bone".to_owned(),
+            triangle_vertices: vec![
+                SourceWeaponVertex {
+                    position: Vec3::ZERO,
+                    normal: Vec3::Z,
+                    uv: Vec2::ZERO,
+                },
+                SourceWeaponVertex {
+                    position: Vec3::X,
+                    normal: Vec3::Z,
+                    uv: Vec2::X,
+                },
+                SourceWeaponVertex {
+                    position: Vec3::Y,
+                    normal: Vec3::Z,
+                    uv: Vec2::Y,
+                },
+            ],
+            bounds_min: Vec3::ZERO,
+            bounds_max: Vec3::new(1.0, 1.0, 0.0),
+        };
+
+        for survivor in [SurvivorId::Zoey, SurvivorId::Rochelle] {
+            let full_ref = SurvivorCatalog::load_reference_skeleton(survivor);
+            let mut world_skel = build_clean_core_reference_skeleton(&full_ref);
+            let world_map = build_bone_name_map(&world_skel);
+            let vm_skel = SurvivorCatalog::load_viewmodel_skeleton(survivor);
+            let valid_36_ids = make_vm_bone_id_set(&vm_skel);
+
+            let bone_of = |name: &str| {
+                find_bone_by_name(&world_skel, &world_map, name)
+                    .unwrap_or_else(|| panic!("missing {name}"))
+                    .clone()
+            };
+
+            let spine2 = bone_of("ValveBiped.Bip01_Spine2");
+            let l_clav = bone_of("ValveBiped.Bip01_L_Clavicle");
+            let l_upper = bone_of("ValveBiped.Bip01_L_UpperArm");
+            let l_forearm = bone_of("ValveBiped.Bip01_L_Forearm");
+            let l_hand = bone_of("ValveBiped.Bip01_L_Hand");
+            let l_finger1 = bone_of("ValveBiped.Bip01_L_Finger1");
+            let r_upper = bone_of("ValveBiped.Bip01_R_UpperArm");
+            let r_forearm = bone_of("ValveBiped.Bip01_R_Forearm");
+            let r_hand = bone_of("ValveBiped.Bip01_R_Hand");
+
+            let l_u_vec = l_forearm.world_position() - l_upper.world_position();
+            let l_u_len = l_u_vec.length();
+            let l_u_axis = l_u_vec / l_u_len;
+            let l_f_vec = l_hand.world_position() - l_forearm.world_position();
+            let l_f_len = l_f_vec.length();
+            let l_f_axis = l_f_vec / l_f_len;
+
+            let r_u_vec = r_forearm.world_position() - r_upper.world_position();
+            let r_u_len = r_u_vec.length();
+            let r_u_axis = r_u_vec / r_u_len;
+
+            // Inject behind-shoulder aux pauldron bone (t = -0.15) and wide aux bone (radial = 3.2")
+            let next_id = world_skel.iter().map(|b| b.id).max().unwrap_or(0) + 1;
+            let mut aux_behind = l_upper.clone();
+            aux_behind.id = next_id;
+            aux_behind.parent_id = l_upper.id;
+            aux_behind.name = "Aux_Pauldron_Behind_L".to_owned();
+            aux_behind.world_matrix =
+                Mat4::from_translation(l_upper.world_position() - l_u_axis * (0.15 * l_u_len));
+            let mut aux_wide = l_upper.clone();
+            aux_wide.id = next_id + 1;
+            aux_wide.parent_id = l_upper.id;
+            aux_wide.name = "Aux_WideCape_L".to_owned();
+            let aux_perp = if l_u_axis.x.abs() < 0.9 {
+                l_u_axis.cross(Vec3::X).normalize()
+            } else {
+                l_u_axis.cross(Vec3::Y).normalize()
+            };
+            aux_wide.world_matrix = Mat4::from_translation(
+                l_upper.world_position() + l_u_axis * (0.5 * l_u_len) + aux_perp * 3.2,
+            );
+            world_skel.push(aux_behind.clone());
+            world_skel.push(aux_wide.clone());
+
+            let mut verts = Vec::new();
+            let mut sub_meshes = Vec::new();
+            let mut push_sub =
+                |mat_idx: i32, verts: &mut Vec<RetargetedVertex>, f: &mut dyn FnMut(&mut Vec<RetargetedVertex>)| {
+                    let start = verts.len();
+                    f(verts);
+                    let count = verts.len() - start;
+                    sub_meshes.push(RetargetedSubMesh {
+                        material_index: mat_idx,
+                        start_vertex: start,
+                        vertex_count: count,
+                    });
+                };
+
+            // Mat 0: Valid core arm/hand/finger geometry + valid 0.60 UpperArm + 0.40 Clavicle blend
+            push_sub(0, &mut verts, &mut |v| {
+                let l_mid = l_upper.world_position() + l_u_axis * (0.5 * l_u_len);
+                let r_mid = r_upper.world_position() + r_u_axis * (0.5 * r_u_len);
+                push_box_ring_tris(v, l_mid, 1.0, l_upper.id);
+                push_box_ring_tris(v, l_forearm.world_position(), 0.9, l_forearm.id);
+                push_box_ring_tris(v, l_hand.world_position(), 0.6, l_hand.id);
+                push_box_ring_tris(v, l_finger1.world_position(), 0.25, l_finger1.id);
+                push_box_ring_tris(v, r_mid, 1.0, r_upper.id);
+                push_box_ring_tris(v, r_forearm.world_position(), 0.9, r_forearm.id);
+                push_box_ring_tris(v, r_hand.world_position(), 0.6, r_hand.id);
+
+                let mk_valid_clav = |off: Vec3| RetargetedVertex {
+                    position: l_mid + off,
+                    normal: Vec3::Z,
+                    uv: Vec2::new(0.5, 0.5),
+                    link_count: 2,
+                    bone0: l_upper.id,
+                    weight0: 0.60,
+                    bone1: l_clav.id,
+                    weight1: 0.40,
+                    ..RetargetedVertex::default()
+                };
+                v.extend_from_slice(&[
+                    mk_valid_clav(Vec3::ZERO),
+                    mk_valid_clav(Vec3::new(0.6, 0.0, 0.0)),
+                    mk_valid_clav(Vec3::new(0.0, 0.6, 0.0)),
+                ]);
+            });
+
+            // Mat 1: Proximal open sleeve tube (t = 0.08..0.45) -> MUST be kept and proximally capped
+            push_sub(1, &mut verts, &mut |v| {
+                push_tube_along_axis(
+                    v,
+                    l_upper.world_position(),
+                    l_u_axis,
+                    0.08,
+                    0.45,
+                    l_u_len,
+                    1.8,
+                    12,
+                    l_upper.id,
+                );
+            });
+
+            // Mat 2: Distal wrist cuff tube (t_forearm = 0.70..1.05) -> MUST be kept with ZERO wrist cap
+            let distal_cuff_orig_verts = 12 * 6;
+            push_sub(2, &mut verts, &mut |v| {
+                push_tube_along_axis(
+                    v,
+                    l_forearm.world_position(),
+                    l_f_axis,
+                    0.70,
+                    1.05,
+                    l_f_len,
+                    1.5,
+                    12,
+                    l_forearm.id,
+                );
+            });
+
+            // Mat 10 (FORBIDDEN): Clavicle/Spine-dominated armpit/shoulder vertices
+            push_sub(10, &mut verts, &mut |v| {
+                let p = l_upper.world_position() + l_u_axis * (0.25 * l_u_len);
+                let mk_spine_clav = |off: Vec3| RetargetedVertex {
+                    position: p + off,
+                    normal: Vec3::Z,
+                    uv: Vec2::new(0.5, 0.5),
+                    link_count: 3,
+                    bone0: spine2.id,
+                    weight0: 0.35,
+                    bone1: l_clav.id,
+                    weight1: 0.40,
+                    bone2: l_upper.id,
+                    weight2: 0.25,
+                    ..RetargetedVertex::default()
+                };
+                v.extend_from_slice(&[
+                    mk_spine_clav(Vec3::ZERO),
+                    mk_spine_clav(Vec3::new(0.8, 0.0, 0.0)),
+                    mk_spine_clav(Vec3::new(0.0, 0.8, 0.0)),
+                ]);
+                let mk_clav_dom = |off: Vec3| RetargetedVertex {
+                    position: p + off,
+                    normal: Vec3::Z,
+                    uv: Vec2::new(0.5, 0.5),
+                    link_count: 2,
+                    bone0: l_clav.id,
+                    weight0: 0.55,
+                    bone1: l_upper.id,
+                    weight1: 0.45,
+                    ..RetargetedVertex::default()
+                };
+                v.extend_from_slice(&[
+                    mk_clav_dom(Vec3::ZERO),
+                    mk_clav_dom(Vec3::new(0.8, 0.0, 0.0)),
+                    mk_clav_dom(Vec3::new(0.0, 0.8, 0.0)),
+                ]);
+            });
+
+            // Mat 11 (FORBIDDEN): Behind-shoulder deltoid/collar lever arm (t = -0.25, 100% UpperArm)
+            push_sub(11, &mut verts, &mut |v| {
+                let behind_pos = l_upper.world_position() - l_u_axis * (0.25 * l_u_len);
+                push_box_ring_tris(v, behind_pos, 1.2, l_upper.id);
+            });
+
+            // Mat 12 (FORBIDDEN): Long hanging furisode sleeve past wrist (t_forearm = 1.35, Forearm-weighted)
+            push_sub(12, &mut verts, &mut |v| {
+                let furisode_pos = l_forearm.world_position() + l_f_axis * (1.35 * l_f_len);
+                push_box_ring_tris(v, furisode_pos, 2.0, l_forearm.id);
+            });
+
+            // Mat 13 (FORBIDDEN): Behind-shoulder & >2.75" wide non-PhysBone auxiliary bones
+            push_sub(13, &mut verts, &mut |v| {
+                push_box_ring_tris(v, aux_behind.world_position(), 0.8, aux_behind.id);
+                push_box_ring_tris(v, aux_wide.world_position(), 0.8, aux_wide.id);
+            });
+
+            let part = RetargetedMeshPart {
+                name: "VrcAvatarBody".to_owned(),
+                export_mode: PartExportMode::AlwaysVisible,
+                sub_meshes,
+                vertices: verts,
+                ..RetargetedMeshPart::default()
+            };
+
+            let vm_part = build_first_person_arms_mesh(&[part], &world_skel, &vm_skel, None, None)
+                .expect("expected non-empty v_arms mesh");
+
+            // Assertion 1: Zero non-universal bone weights & exact 36 universal $BoneMerge in QC
+            for v in &vm_part.vertices {
+                assert!(valid_36_ids.contains(&v.bone0));
+                if v.link_count >= 2 {
+                    assert!(valid_36_ids.contains(&v.bone1));
+                }
+                if v.link_count >= 3 {
+                    assert!(valid_36_ids.contains(&v.bone2));
+                }
+            }
+
+            let mut model = RetargetedModel::for_survivor(survivor);
+            model.viewmodel_skeleton = vm_skel.clone();
+            let vm_qc = QcGenerator::build_viewmodel_qc_text(
+                &model,
+                &["v_arms.smd".to_owned()],
+                "models/manikin/test/",
+            );
+            let bonemerge_bones: Vec<&str> = vm_qc
+                .lines()
+                .filter_map(|l| l.strip_prefix("$BoneMerge \"").map(|r| r.trim_end_matches('"')))
+                .collect();
+            assert_eq!(
+                bonemerge_bones.len(),
+                36,
+                "{survivor:?} v_arms QC must emit exactly 36 $BoneMerge bones, got {}",
+                bonemerge_bones.len()
+            );
+            for b in &bonemerge_bones {
+                assert!(
+                    is_universal_vm_arm_bone(b),
+                    "{survivor:?} v_arms QC leaked non-arm $BoneMerge '{b}'"
+                );
+            }
+
+            // Assertion 2: Forbidden meshes (mats 10..=13) 100% culled, distal cuff (mat 2) NOT capped
+            let mat_vert_count = |mat_idx: i32| -> usize {
+                vm_part
+                    .sub_meshes
+                    .iter()
+                    .filter(|sm| sm.material_index == mat_idx)
+                    .map(|sm| sm.vertex_count)
+                    .sum()
+            };
+            assert_eq!(mat_vert_count(10), 0, "Clavicle/Spine-dominated shoulder tris must be culled");
+            assert_eq!(mat_vert_count(11), 0, "Behind-shoulder lever-arm tris must be culled");
+            assert_eq!(mat_vert_count(12), 0, "Over-long hanging furisode sleeve tris must be culled");
+            assert_eq!(mat_vert_count(13), 0, "Behind/wide aux-bone tris must be culled");
+            assert!(
+                mat_vert_count(1) > 12 * 6,
+                "Proximal open sleeve rim (mat 1) should be capped"
+            );
+            assert_eq!(
+                mat_vert_count(2),
+                distal_cuff_orig_verts,
+                "Distal wrist cuff (mat 2) must NOT receive erroneous proximal cap triangles"
+            );
+
+            // Assertion 3: Skin every output vertex under Katana diagonal slash & AWP cheek-weld
+            // custom-animated third-party weapons and verify zero intrusion into 51-deg near-clip
+            // or central sightline occlusion zone.
+            let scenarios = [
+                (
+                    "Katana diagonal slash",
+                    build_custom_weapon_archive(
+                        Quat::from_euler(glam::EulerRot::XYZ, 1.1, -0.9, 1.3),
+                        Quat::from_euler(glam::EulerRot::XYZ, -1.2, 0.8, -1.1),
+                        Vec3::new(7.5, 7.0, -5.5),
+                        Quat::from_rotation_z(-0.35),
+                        Vec3::new(13.5, 5.0, -3.5),
+                        Quat::from_rotation_z(-0.20),
+                        Vec3::new(18.5, 2.5, -2.5),
+                        Quat::IDENTITY,
+                        Vec3::new(7.0, -7.5, -4.0),
+                        Quat::from_rotation_y(-0.35),
+                        Vec3::new(13.0, -5.5, -1.5),
+                        Quat::from_rotation_y(-0.25),
+                        Vec3::new(18.0, -2.0, -1.0),
+                        Quat::IDENTITY,
+                    ),
+                ),
+                (
+                    "AWP cheek-weld aim",
+                    build_custom_weapon_archive(
+                        Quat::from_euler(glam::EulerRot::XYZ, 0.9, 1.2, -0.8),
+                        Quat::from_euler(glam::EulerRot::XYZ, -1.0, -1.1, 0.9),
+                        Vec3::new(7.0, 6.5, -5.0),
+                        Quat::from_rotation_z(-0.25),
+                        Vec3::new(13.5, 4.0, -4.5),
+                        Quat::from_rotation_z(-0.15),
+                        Vec3::new(19.0, 2.0, -4.0),
+                        Quat::IDENTITY,
+                        Vec3::new(6.5, -6.5, -5.0),
+                        Quat::from_rotation_z(0.20),
+                        Vec3::new(12.5, -4.5, -4.5),
+                        Quat::from_rotation_z(0.10),
+                        Vec3::new(16.5, -3.0, -4.0),
+                        Quat::IDENTITY,
+                    ),
+                ),
+            ];
+
+            let mut vm_id_to_slot: HashMap<i32, usize> = HashMap::new();
+            for (idx, b) in vm_skel.iter().enumerate() {
+                vm_id_to_slot.insert(b.id, idx);
+            }
+
+            for (label, archive) in scenarios {
+                let eval = ViewmodelPreviewEvaluator::evaluate_with_archive(
+                    &vm_skel,
+                    &archive,
+                    Some(dummy_weapon_mesh.clone()),
+                    ViewmodelWeaponKind::Rifle,
+                    ViewmodelActionKind::Idle,
+                    0.0,
+                )
+                .unwrap_or_else(|| panic!("{label} must evaluate cleanly"));
+
+                let center_cone_tan = 15.0f32.to_radians().tan();
+                for v in &vm_part.vertices {
+                    let links = v.link_count.clamp(1, 3);
+                    let mut skinned = Vec3::ZERO;
+                    for k in 0..links {
+                        let (b, w) = match k {
+                            0 => (v.bone0, v.weight0),
+                            1 => (v.bone1, v.weight1),
+                            _ => (v.bone2, v.weight2),
+                        };
+                        let slot = vm_id_to_slot[&b];
+                        skinned += eval.arms_bone_skin_matrices[slot].transform_point3(v.position) * w;
+                    }
+                    assert!(
+                        skinned.is_finite(),
+                        "{survivor:?} {label}: non-finite skinned vertex {skinned:?}"
+                    );
+                    assert!(
+                        skinned.x >= eval.camera_spec.near_plane,
+                        "{survivor:?} {label}: 1P arm vertex intruded behind camera near plane: {skinned:?}"
+                    );
+                    let in_center_cone = skinned.x < 5.0
+                        && skinned.y.abs() < skinned.x * center_cone_tan
+                        && skinned.z.abs() < skinned.x * center_cone_tan;
+                    assert!(
+                        !in_center_cone,
+                        "{survivor:?} {label}: 1P arm vertex occluded central 51-deg sightline: {skinned:?}"
+                    );
+                }
+            }
         }
     }
 }
