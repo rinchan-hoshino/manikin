@@ -1,6 +1,6 @@
 # Manikin
 
-**Pure-Rust standalone Windows desktop workbench and CLI (`v1.0.0`)** for converting VRChat avatars directly from Unity projects (via the official **Unity + VRCSDK3 Avatars** preprocessing pipeline) or pre-baked `.manikin.zip` bundles into **Left 4 Dead 2** survivor `.vpk` add-ons—with true compiled-MDL 3D live preview and zero external Blender, Python, Crowbar, VTFEdit, or `.NET` dependencies.
+**Pure-Rust standalone Windows desktop workbench and CLI (`v1.0.0`)** for converting VRChat avatars directly from Unity projects (via the official **Unity + VRCSDK3 Avatars** preprocessing pipeline) into **Left 4 Dead 2** survivor `.vpk` add-ons—with true compiled-MDL 3D live preview and zero external Blender, Python, Crowbar, VTFEdit, or `.NET` dependencies.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -24,20 +24,20 @@
 
 - **OS**: Windows 10/11 x64 (DirectX 12 GPU or automatic WARP fallback).
 - **Left 4 Dead 2**: Installed via Steam (required for installing `.vpk` add-ons and loading authentic 1P weapon models in Preview3D).
-- **Unity 2022.3.x** (optional if using pre-baked `.manikin.zip` bundles): Required when opening Unity VRChat avatar projects with **VRCSDK3 Avatars** (`com.vrchat.avatars`).
+- **Unity 2022.3.x**: Required for opening VRChat avatar Unity projects with **VRCSDK3 Avatars** (`com.vrchat.avatars`).
 
 ### Steps
 
 1. Download and extract `Manikin.zip` (`~14.7 MB`) from [GitHub Releases](https://github.com/rinchan-hoshino/manikin/releases).
 2. Launch `Manikin.exe` and open the **Export** mode to confirm Unity, L4D2, and `tools/nekomdl.exe` are detected by the **Environment Doctor**.
-3. Click **Open Unity Project** or **Open Bundle** (or drag-and-drop a `.manikin.zip` bundle), pick an avatar and target survivor, tune **Assembly / Preview3D / Portrait / Voice**, verify **Pre-Flight & Conflicts**, and click **Export VPK** or **Install to L4D2 Addons**.
+3. Click **Open Unity Project** (or drag-and-drop your Unity project folder), pick an avatar and target survivor, tune **Assembly / Preview3D / Portrait / Voice**, verify **Pre-Flight & Conflicts**, and click **Export VPK** or **Install to L4D2 Addons**.
 
 ## Unity Bridge (`UnityBridge/ManikinBakedExporter.cs`)
 
 Manikin ships with a single-file, zero-dependency Unity Editor exporter (`UnityBridge/ManikinBakedExporter.cs`, Bridge v23) embedded inside `manikin-core`:
 
-- **Automatic mode (recommended)**: When you open a Unity project in `Manikin.exe` or `manikin-cli`, Manikin automatically installs/updates `Assets/Editor/ManikinBakedExporter.cs` and communicates via open-editor IPC or headless `-batchmode -quit` baking with persistent `Library/ManikinCache/` caching.
-- **Standalone / manual export**: Copy `UnityBridge/ManikinBakedExporter.cs` into your Unity 2022.3 VRChat project's `Assets/Editor/` folder to bake `.manikin.zip` bundles directly from the Unity Editor (running `IVRCSDKPreprocessAvatarCallback` hooks with per-hook isolation, lilToon/Poiyomi GPU+CPU texture baking, `intact1p` bare-arm snapshots, and `VRCPhysBone`/constraint extraction).
+- When you open a Unity 2022.3 VRChat project in `Manikin.exe` or `manikin-cli`, Manikin automatically installs or updates `Assets/Editor/ManikinBakedExporter.cs` and communicates via open-editor IPC or headless `-batchmode -quit` baking with persistent `Library/ManikinCache/` caching.
+- During preprocessing, it runs `IVRCSDKPreprocessAvatarCallback` hooks with per-hook isolation, performs lilToon/Poiyomi GPU+CPU texture baking, captures `intact1p` bare-arm snapshots, and extracts `VRCPhysBone` and constraint data automatically.
 
 ## CLI Usage
 
@@ -46,18 +46,18 @@ Manikin ships with a single-file, zero-dependency Unity Editor exporter (`UnityB
 manikin-cli env [--lang auto|en|zh-CN|zh-TW|ja] [--json]
 
 # Inspect avatars, mesh parts, diagnostics, and L4D2 addon conflicts
-manikin-cli inspect <unity-project-dir|bundle.manikin.zip> [--entry <name|id>] [--json]
+manikin-cli inspect <unity-project-dir> [--entry <name|id>] [--json]
 
 # Convert a single survivor with a neural voice preset
-manikin-cli convert <unity-project-dir|bundle.manikin.zip> \
+manikin-cli convert <unity-project-dir> \
   --survivor rochelle --voice-preset mature_sister --out rochelle.vpk
 
 # Convert with a custom local voice folder and install directly into L4D2 addons/
-manikin-cli convert <unity-project-dir|bundle.manikin.zip> \
+manikin-cli convert <unity-project-dir> \
   --survivor zoey --custom-voice-dir ./my-voice-clips --install --out zoey.vpk
 
 # Batch-export an 8-survivor pack
-manikin-cli convert <unity-project-dir|bundle.manikin.zip> --survivor all --out ./out-dir
+manikin-cli convert <unity-project-dir> --survivor all --out ./out-dir
 ```
 
 ## Build & Test (Developers)
