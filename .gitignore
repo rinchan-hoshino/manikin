@@ -10,3 +10,5 @@ scripts/extracted_l4d2_bones.json
 .DS_Store
 ._*
 dist/
+/target
+

@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "manikin-voice-catalog-v1",
+  "releaseTag": "voice-packs-v1",
+  "baseDownloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1",
+  "generatedAtUtc": "2026-12-11T09:52:30Z",
+  "engine": "qwen3-tts-mlx-1.7b-icl",
+  "survivors": [
+    {
+      "id": "teenangst",
+      "voiceFolder": "teengirl",
+      "displayName": "Zoey",
+      "sourceGroup": "female",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah01.wav",
+        "reloading02.wav"
+      ]
+    },
+    {
+      "id": "producer",
+      "voiceFolder": "producer",
+      "displayName": "Rochelle",
+      "sourceGroup": "female",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah03.wav",
+        "reloading03.wav"
+      ]
+    },
+    {
+      "id": "gambler",
+      "voiceFolder": "gambler",
+      "displayName": "Nick",
+      "sourceGroup": "mid_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah03.wav",
+        "reloading02.wav"
+      ]
+    },
+    {
+      "id": "mechanic",
+      "voiceFolder": "mechanic",
+      "displayName": "Ellis",
+      "sourceGroup": "mid_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah04.wav",
+        "reloading03.wav"
+      ]
+    },
+    {
+      "id": "manager",
+      "voiceFolder": "manager",
+      "displayName": "Louis",
+      "sourceGroup": "mid_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah01.wav",
+        "reloading03.wav"
+      ]
+    },
+    {
+      "id": "coach",
+      "voiceFolder": "coach",
+      "displayName": "Coach",
+      "sourceGroup": "deep_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah02.wav",
+        "reloading03.wav"
+      ]
+    },
+    {
+      "id": "namvet",
+      "voiceFolder": "namvet",
+      "displayName": "Bill",
+      "sourceGroup": "deep_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah05.wav",
+        "reloading02.wav"
+      ]
+    },
+    {
+      "id": "biker",
+      "voiceFolder": "biker",
+      "displayName": "Francis",
+      "sourceGroup": "deep_male",
+      "clipCount": 60,
+      "previewSourceClips": [
+        "warntank01.wav",
+        "hurrah04.wav",
+        "reloading01.wav"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "soft_loli",
+      "i18nNameKey": "voice.preset.soft_loli.name",
+      "i18nDescKey": "voice.preset.soft_loli.desc",
+      "displayNames": {
+        "en": "Soft Loli",
+        "zh-CN": "软萌萝莉",
+        "zh-TW": "軟萌蘿莉",
+        "ja": "ゆるふわロリ"
+      },
+      "descriptions": {
+        "en": "Sweet, airy high-pitched neural voice tailored for petite anime characters.",
+        "zh-CN": "软糯轻甜的高音萝莉神经网络声线，适配萌系小体型角色。",
+        "zh-TW": "軟糯輕甜的高音蘿莉神經網路聲線，適配萌系小體型角色。",
+        "ja": "甘く軽やかな高音ロリボイス。小柄で可愛いキャラクター向け。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Leda",
+        "voiceGroup": "female",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "genki_girl",
+      "i18nNameKey": "voice.preset.genki_girl.name",
+      "i18nDescKey": "voice.preset.genki_girl.desc",
+      "displayNames": {
+        "en": "Genki Girl",
+        "zh-CN": "元气少女",
+        "zh-TW": "元氣少女",
+        "ja": "元気少女"
+      },
+      "descriptions": {
+        "en": "Bright, lively anime girl neural timbre with crisp vocal presence.",
+        "zh-CN": "明亮有活力的元气少女神经网络声线，通用二次元女主首选。",
+        "zh-TW": "明亮有活力的元氣少女神經網路聲線，通用二次元女主首選。",
+        "ja": "明るく張りのある元気なアニメ少女ボイス。幅広い女性キャラに適合。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Zephyr",
+        "voiceGroup": "female",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "cool_girl",
+      "i18nNameKey": "voice.preset.cool_girl.name",
+      "i18nDescKey": "voice.preset.cool_girl.desc",
+      "displayNames": {
+        "en": "Cool Girl",
+        "zh-CN": "清冷少女",
+        "zh-TW": "清冷少女",
+        "ja": "クール少女"
+      },
+      "descriptions": {
+        "en": "Composed, crisp neural female voice with sharp articulation.",
+        "zh-CN": "冷静克制、咬字清脆的清冷少女神经网络声线。",
+        "zh-TW": "冷靜克制、咬字清脆的清冷少女神經網路聲線。",
+        "ja": "落ち着いたクールで芯のある女性ボイス。凛としたキャラ向け。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Kore",
+        "voiceGroup": "female",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "mature_sister",
+      "i18nNameKey": "voice.preset.mature_sister.name",
+      "i18nDescKey": "voice.preset.mature_sister.desc",
+      "displayNames": {
+        "en": "Mature Sister",
+        "zh-CN": "成熟御姐",
+        "zh-TW": "成熟御姐",
+        "ja": "優しいお姉さん"
+      },
+      "descriptions": {
+        "en": "Warm, rich, composed mature female neural voice.",
+        "zh-CN": "醇厚磁性、沉着从容的成熟御姐神经网络声线。",
+        "zh-TW": "醇厚磁性、沉著從容的成熟御姐神經網路聲線。",
+        "ja": "温かく包容力のある大人のお姉さんボイス。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Vindemiatrix",
+        "voiceGroup": "female",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "bright_boy",
+      "i18nNameKey": "voice.preset.bright_boy.name",
+      "i18nDescKey": "voice.preset.bright_boy.desc",
+      "displayNames": {
+        "en": "Bright Boy",
+        "zh-CN": "清亮少年",
+        "zh-TW": "清亮少年",
+        "ja": "爽やか少年"
+      },
+      "descriptions": {
+        "en": "Clear, agile youthful boyish neural voice.",
+        "zh-CN": "清亮干脆的少年神经网络声线，适配正太/少年体型角色。",
+        "zh-TW": "清亮乾脆的少年神經網路聲線，適配正太／少年體型角色。",
+        "ja": "透き通った軽快な少年ボイス。少年・ショタ系キャラ向け。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Puck",
+        "voiceGroup": "male_neutral",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "fresh_youth",
+      "i18nNameKey": "voice.preset.fresh_youth.name",
+      "i18nDescKey": "voice.preset.fresh_youth.desc",
+      "displayNames": {
+        "en": "Fresh Youth",
+        "zh-CN": "清爽青年",
+        "zh-TW": "清爽青年",
+        "ja": "爽やか青年"
+      },
+      "descriptions": {
+        "en": "Clean, natural young male neural voice with balanced clarity.",
+        "zh-CN": "干净利落的清爽青年男声神经网络声线。",
+        "zh-TW": "乾淨俐落的清爽青年男聲神經網路聲線。",
+        "ja": "清潔感のある自然な青年男性ボイス。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Fenrir",
+        "voiceGroup": "male_neutral",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "calm_male",
+      "i18nNameKey": "voice.preset.calm_male.name",
+      "i18nDescKey": "voice.preset.calm_male.desc",
+      "displayNames": {
+        "en": "Calm Male",
+        "zh-CN": "沉稳男声",
+        "zh-TW": "沉穩男聲",
+        "ja": "落ち着いた低音男性"
+      },
+      "descriptions": {
+        "en": "Deep, grounded, steady mature male neural voice.",
+        "zh-CN": "低沉稳重的成熟男声神经网络声线，适配硬派/大叔角色。",
+        "zh-TW": "低沉穩重的成熟男聲神經網路聲線，適配硬派／大叔角色。",
+        "ja": "深く落ち着いた低音男性ボイス。頼れる大人・硬派キャラ向け。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Charon",
+        "voiceGroup": "male_neutral",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    },
+    {
+      "id": "neutral_voice",
+      "i18nNameKey": "voice.preset.neutral_voice.name",
+      "i18nDescKey": "voice.preset.neutral_voice.desc",
+      "displayNames": {
+        "en": "Neutral Voice",
+        "zh-CN": "中性自然声线",
+        "zh-TW": "中性自然聲線",
+        "ja": "ニュートラルボイス"
+      },
+      "descriptions": {
+        "en": "Balanced, clear androgynous neural timbre with natural tone.",
+        "zh-CN": "均衡通透的中性自然神经网络声线，适配无性别倾向或中性气质角色。",
+        "zh-TW": "均衡通透的中性自然神經網路聲線，適配無性別傾向或中性氣質角色。",
+        "ja": "性別を問わない自然で透明感のある中性ボイス。"
+      },
+      "synthesisProfile": {
+        "engine": "qwen3-tts-mlx-1.7b-icl",
+        "modelId": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+        "speakerVoice": "Autonoe",
+        "voiceGroup": "male_neutral",
+        "sampleRate": 44100,
+        "targetRmsDbfs": -16.5,
+        "peakCeilingDbfs": -0.8,
+        "vdatAlignMode": "TimeScaleVdat"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "packId": "soft_loli__teenangst",
+      "presetId": "soft_loli",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "soft_loli__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__teenangst.zip",
+      "sizeBytes": 5532968,
+      "sha256": "dfa7cf0479595f02897a2c289ab6affd66cf957eb5fc901da8d5b9c5f28db6a4",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 73.865,
+      "preview": {
+        "fileName": "soft_loli__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__teenangst__preview.wav",
+        "sizeBytes": 243920,
+        "sha256": "5d0e848bdc44fc2bf90fa207cb87fa312ef54122ad846a98580e10b11c75013e",
+        "durationSeconds": 2.765,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__producer",
+      "presetId": "soft_loli",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "soft_loli__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__producer.zip",
+      "sizeBytes": 6554893,
+      "sha256": "59045466017821f17414e7f485002d4a8175fc98a304b015f5a07639ce4b41c1",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 86.675,
+      "preview": {
+        "fileName": "soft_loli__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__producer__preview.wav",
+        "sizeBytes": 310952,
+        "sha256": "7197e15507f40c43f10a5ee86cc295e48a225cc1f422b7bc6dba560dcfef9f9a",
+        "durationSeconds": 3.525,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__gambler",
+      "presetId": "soft_loli",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "soft_loli__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__gambler.zip",
+      "sizeBytes": 7031315,
+      "sha256": "23e0e1fa88180e933b98a93ea64354ff8292c55433879d22f4cca0ff3beac179",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 92.515,
+      "preview": {
+        "fileName": "soft_loli__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__gambler__preview.wav",
+        "sizeBytes": 365636,
+        "sha256": "a58a61752a109bab87827741a4e60de641b6de1f0f1577bebed92709ae9d6f5e",
+        "durationSeconds": 4.145,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__mechanic",
+      "presetId": "soft_loli",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "soft_loli__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__mechanic.zip",
+      "sizeBytes": 6913097,
+      "sha256": "dc3c759ddcebb17519dd3424f0b9b7069232c1ad8f92370c837347e60bf7c0e0",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 91.32,
+      "preview": {
+        "fileName": "soft_loli__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__mechanic__preview.wav",
+        "sizeBytes": 443692,
+        "sha256": "f2b0abf3e113ee901d498f7bc74ad1f67a95466d088318114fd9fdfe093f67b8",
+        "durationSeconds": 5.03,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__manager",
+      "presetId": "soft_loli",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "soft_loli__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__manager.zip",
+      "sizeBytes": 5508525,
+      "sha256": "12262124a79588503dfda35a5edd011a8bda55f6dc78d455d1e227061e165170",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 72.755,
+      "preview": {
+        "fileName": "soft_loli__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__manager__preview.wav",
+        "sizeBytes": 282728,
+        "sha256": "223b48c39df44ef301e905d4c887db644fb4bd65c30088cc77eb875d5a6dd2e4",
+        "durationSeconds": 3.205,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__coach",
+      "presetId": "soft_loli",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "soft_loli__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__coach.zip",
+      "sizeBytes": 6294932,
+      "sha256": "0a40c712c14faa2f210a94501e99231431bf135beda29fafb7a03702e9eed9bf",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 83.825,
+      "preview": {
+        "fileName": "soft_loli__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__coach__preview.wav",
+        "sizeBytes": 312274,
+        "sha256": "c5e93857122604749ec4cc84b073f16ce50f49b7cbf28789d99ce3e9500db265",
+        "durationSeconds": 3.54,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__namvet",
+      "presetId": "soft_loli",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "soft_loli__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__namvet.zip",
+      "sizeBytes": 5797467,
+      "sha256": "d12dc451481b07934c58fa679e5336334531264e99ac8c3cb25b1dc832139536",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 77.665,
+      "preview": {
+        "fileName": "soft_loli__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__namvet__preview.wav",
+        "sizeBytes": 319772,
+        "sha256": "f56e88084f5aa1b0603ab7738ecb93239cc74c7b036264368ce1e69bf420c564",
+        "durationSeconds": 3.625,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "soft_loli__biker",
+      "presetId": "soft_loli",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "soft_loli__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__biker.zip",
+      "sizeBytes": 5243367,
+      "sha256": "536dbf15f4418e068913699be7d983c9f83d7d77083f61c739626042844c4b49",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 69.525,
+      "preview": {
+        "fileName": "soft_loli__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/soft_loli__biker__preview.wav",
+        "sizeBytes": 260678,
+        "sha256": "753df60a655ff2b56ee253ea22271d5827a1525463a00d81ae0de0e8cfe563cf",
+        "durationSeconds": 2.955,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__teenangst",
+      "presetId": "genki_girl",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "genki_girl__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__teenangst.zip",
+      "sizeBytes": 4908338,
+      "sha256": "6c85d46addfb1ff7fa42d83dacf20de331665e39c5f448ce08f27a7c1362d818",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 65.625,
+      "preview": {
+        "fileName": "genki_girl__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__teenangst__preview.wav",
+        "sizeBytes": 195850,
+        "sha256": "255338c90fc21773a85a035842224ae2252fb87d3b0dbed29ad21c3d7b8ebd6b",
+        "durationSeconds": 2.22,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__producer",
+      "presetId": "genki_girl",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "genki_girl__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__producer.zip",
+      "sizeBytes": 5785928,
+      "sha256": "55948aa6bcaae994c8e085f72f90b73e7a357363b94d88828c385b19e22fe3d0",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 76.165,
+      "preview": {
+        "fileName": "genki_girl__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__producer__preview.wav",
+        "sizeBytes": 303014,
+        "sha256": "b66cbd8eb5f45bf07679b6bfbf664d60425851f58651357d963980c79ee2c2f9",
+        "durationSeconds": 3.435,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__gambler",
+      "presetId": "genki_girl",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "genki_girl__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__gambler.zip",
+      "sizeBytes": 6321779,
+      "sha256": "da755483ff528ae4bd078255dd8a68739f5174d42101312bf893284c2247d01f",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 83.65,
+      "preview": {
+        "fileName": "genki_girl__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__gambler__preview.wav",
+        "sizeBytes": 326828,
+        "sha256": "8737995fbb968b87cd5b69fddd173442546b07067e1f55458a83531e8d52f60d",
+        "durationSeconds": 3.705,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__mechanic",
+      "presetId": "genki_girl",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "genki_girl__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__mechanic.zip",
+      "sizeBytes": 6119266,
+      "sha256": "c9b5710ce618cfef975bdff4b6e0cdc2c9a55ced8cb60609c994803b6041738e",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 81.0,
+      "preview": {
+        "fileName": "genki_girl__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__mechanic__preview.wav",
+        "sizeBytes": 344468,
+        "sha256": "875922bfb8137909c93141677772b1a907bf525e1dede01f3d37549565504dcb",
+        "durationSeconds": 3.905,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__manager",
+      "presetId": "genki_girl",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "genki_girl__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__manager.zip",
+      "sizeBytes": 5003992,
+      "sha256": "257f361c474d9d8fcb027e81d3487f0f3f1f47879df4902d8de033c245570ba3",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 66.735,
+      "preview": {
+        "fileName": "genki_girl__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__manager__preview.wav",
+        "sizeBytes": 283610,
+        "sha256": "e2955a6262f21059a4b774c133b70aec17c0228efa6219d017dcd359ac2259d3",
+        "durationSeconds": 3.215,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__coach",
+      "presetId": "genki_girl",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "genki_girl__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__coach.zip",
+      "sizeBytes": 5443853,
+      "sha256": "f15a97ba0b1886783f1dae0c8ce25c4fc6deaaa17b8fd6fa94e398b1a9f207fc",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 72.37,
+      "preview": {
+        "fileName": "genki_girl__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__coach__preview.wav",
+        "sizeBytes": 237746,
+        "sha256": "c4101a8f28b02c1e8bd1bc3f0703f866f4a477bfbf0fe1d972860481ff1ea5e7",
+        "durationSeconds": 2.695,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__namvet",
+      "presetId": "genki_girl",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "genki_girl__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__namvet.zip",
+      "sizeBytes": 5177330,
+      "sha256": "e94294401e971c57ed5b5c13573e300037e3e5160650805be6a8d75153b15355",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 69.365,
+      "preview": {
+        "fileName": "genki_girl__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__namvet__preview.wav",
+        "sizeBytes": 262442,
+        "sha256": "98350d7755b7c8b3700ec7da9e5197c4d9f978eaa12e8ba2cb0296980dbb7416",
+        "durationSeconds": 2.975,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "genki_girl__biker",
+      "presetId": "genki_girl",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "genki_girl__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__biker.zip",
+      "sizeBytes": 4681779,
+      "sha256": "c4b5c7026ab18e2a328ce5a8f7929c3c572169d5b93fa71acfa47b1f9cbfe108",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 62.33,
+      "preview": {
+        "fileName": "genki_girl__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/genki_girl__biker__preview.wav",
+        "sizeBytes": 215254,
+        "sha256": "c9010e11b629784965abf55f7b58cb11e01ebf317ec6cb38a0754642ebd51603",
+        "durationSeconds": 2.44,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__teenangst",
+      "presetId": "cool_girl",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "cool_girl__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__teenangst.zip",
+      "sizeBytes": 4112059,
+      "sha256": "c3906870562d93d5fc4b5964bd979dbf25978b94bd8b27df9265609f8410e20c",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 55.63,
+      "preview": {
+        "fileName": "cool_girl__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__teenangst__preview.wav",
+        "sizeBytes": 180416,
+        "sha256": "45209613944c6734d32bcccf129b089ddc12b7d60da008e53ed0950d1e242c8e",
+        "durationSeconds": 2.045,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__producer",
+      "presetId": "cool_girl",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "cool_girl__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__producer.zip",
+      "sizeBytes": 5005796,
+      "sha256": "77c9004a2542ee3100c910eee1836ec6ddc200d14a71812fe6aeb1a183bf38fc",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 67.435,
+      "preview": {
+        "fileName": "cool_girl__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__producer__preview.wav",
+        "sizeBytes": 259796,
+        "sha256": "2581eff0211ba518f1d36fd06f1a35397e73d7701d9aae5245e1ff2cfd66ff02",
+        "durationSeconds": 2.945,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__gambler",
+      "presetId": "cool_girl",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "cool_girl__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__gambler.zip",
+      "sizeBytes": 5175349,
+      "sha256": "d21864d720e371ebd108ed6e0868144695614b16641c3607ca12b20afe64846c",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 68.425,
+      "preview": {
+        "fileName": "cool_girl__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__gambler__preview.wav",
+        "sizeBytes": 300368,
+        "sha256": "39fb50b626fb49ec8029b759cfc02b6386d2ca370591d8a7d658ddd3b40ad5fe",
+        "durationSeconds": 3.405,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__mechanic",
+      "presetId": "cool_girl",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "cool_girl__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__mechanic.zip",
+      "sizeBytes": 5273444,
+      "sha256": "a53bf49951daa4458d742484b5705e4e38748bd1de2d7cb1dd1026d3ef2b7841",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 71.565,
+      "preview": {
+        "fileName": "cool_girl__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__mechanic__preview.wav",
+        "sizeBytes": 375338,
+        "sha256": "848a097a7830a9a6c1b71fdef32caa238a78683ad6eb03d247313b48b95468be",
+        "durationSeconds": 4.255,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__manager",
+      "presetId": "cool_girl",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "cool_girl__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__manager.zip",
+      "sizeBytes": 4180376,
+      "sha256": "628747b568b0b291b7594a5fb4ec88cc8fccc627f72bc66590229f849d1f08c6",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 56.16,
+      "preview": {
+        "fileName": "cool_girl__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__manager__preview.wav",
+        "sizeBytes": 243478,
+        "sha256": "f23f70fc0f39cd876901292c54cea10653dbe3cbe7377d669ff709960c05e97f",
+        "durationSeconds": 2.76,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__coach",
+      "presetId": "cool_girl",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "cool_girl__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__coach.zip",
+      "sizeBytes": 4739753,
+      "sha256": "ebcf005690e936af99059f7e82a6957ef5de90e923bd5bf31d30fff0656ad4d9",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 64.395,
+      "preview": {
+        "fileName": "cool_girl__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__coach__preview.wav",
+        "sizeBytes": 225838,
+        "sha256": "15b3b283e27ab7fd7f3add36a30e749c9bc83f62a5575313fbca21e3afc75d59",
+        "durationSeconds": 2.56,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__namvet",
+      "presetId": "cool_girl",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "cool_girl__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__namvet.zip",
+      "sizeBytes": 4205196,
+      "sha256": "6d32b3e774981bcca0ad2919df618139be6cbb94fc4163631e6f6312dc49fb1f",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 56.85,
+      "preview": {
+        "fileName": "cool_girl__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__namvet__preview.wav",
+        "sizeBytes": 239950,
+        "sha256": "a0f464025fff105786451025a185e69cbaed5be753f13c90c9638565818a9d80",
+        "durationSeconds": 2.72,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "cool_girl__biker",
+      "presetId": "cool_girl",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "cool_girl__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__biker.zip",
+      "sizeBytes": 3681879,
+      "sha256": "6631cc96312dc5fee5e74e2b874405dda7f10c43f8e88cb37d00a2fbeee7b615",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 49.53,
+      "preview": {
+        "fileName": "cool_girl__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/cool_girl__biker__preview.wav",
+        "sizeBytes": 204230,
+        "sha256": "62fac3ff4a76a5b1ce287de5e693c07a4ccd4a70b08293258a1894a4e305de88",
+        "durationSeconds": 2.315,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__teenangst",
+      "presetId": "mature_sister",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "mature_sister__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__teenangst.zip",
+      "sizeBytes": 5140368,
+      "sha256": "fdf127c6f8ffeaebb6647f7e522e9ffd175c5ddb33f9e12b1588e54d6d520b5b",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 69.365,
+      "preview": {
+        "fileName": "mature_sister__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__teenangst__preview.wav",
+        "sizeBytes": 203788,
+        "sha256": "ab49b9c51d73d2829a1c15cf7d4908d40dbd54e0d26923c1f71090faf2dd1500",
+        "durationSeconds": 2.31,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__producer",
+      "presetId": "mature_sister",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "mature_sister__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__producer.zip",
+      "sizeBytes": 6091241,
+      "sha256": "668bd0a6e95c332e7440f1f0319119f301fc8f7759ac729c0e4e9e914d5768f2",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 81.02,
+      "preview": {
+        "fileName": "mature_sister__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__producer__preview.wav",
+        "sizeBytes": 269498,
+        "sha256": "e412bbe5225e6ca803052cd74ee16a790371bc265357d18ccdca9063db9d337c",
+        "durationSeconds": 3.055,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__gambler",
+      "presetId": "mature_sister",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "mature_sister__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__gambler.zip",
+      "sizeBytes": 6518763,
+      "sha256": "fc5df0837498371beb3976de3f933b0b04da02d42587b3cee4d4ceef27dbfd39",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 86.605,
+      "preview": {
+        "fileName": "mature_sister__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__gambler__preview.wav",
+        "sizeBytes": 385922,
+        "sha256": "08a1b89eab372888ed328e3e8fb2f913edee0ec9f5160a4719e9c7df14b49500",
+        "durationSeconds": 4.375,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__mechanic",
+      "presetId": "mature_sister",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "mature_sister__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__mechanic.zip",
+      "sizeBytes": 6527097,
+      "sha256": "56a3af7094eb08a5ebfec5ae74d40cc207dae015c825ade382085fbab8ee5c14",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 87.565,
+      "preview": {
+        "fileName": "mature_sister__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__mechanic__preview.wav",
+        "sizeBytes": 410618,
+        "sha256": "e9a52cbd07f57d9b955e6e6daca32e0e2e2cd47fcf1fd4fed5364489434df0e1",
+        "durationSeconds": 4.655,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__manager",
+      "presetId": "mature_sister",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "mature_sister__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__manager.zip",
+      "sizeBytes": 5098828,
+      "sha256": "292ed19a74270efaf142bf766f665f06dcb5e9589a260062b9a6ac8c59b597ff",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 68.415,
+      "preview": {
+        "fileName": "mature_sister__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__manager__preview.wav",
+        "sizeBytes": 311392,
+        "sha256": "08ce3e785f02c9c2e801ebb3cd21ddc6b366b9ddf015437da3a120fbde21837d",
+        "durationSeconds": 3.53,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__coach",
+      "presetId": "mature_sister",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "mature_sister__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__coach.zip",
+      "sizeBytes": 5850827,
+      "sha256": "9dccc1c7527ed57235ad0aad55644a915b9a27618dffc2b724b127ee1560f539",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 79.285,
+      "preview": {
+        "fileName": "mature_sister__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__coach__preview.wav",
+        "sizeBytes": 280964,
+        "sha256": "cf64bd07d620b0eec2c325aaad042a8683060be85f03514c3f88342ca8cf4c0d",
+        "durationSeconds": 3.185,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__namvet",
+      "presetId": "mature_sister",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "mature_sister__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__namvet.zip",
+      "sizeBytes": 5372763,
+      "sha256": "142e08343b6564b9efab1dbcde26dcfbcc3be136a0e787d0341e1794b3ae66ce",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 73.07,
+      "preview": {
+        "fileName": "mature_sister__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__namvet__preview.wav",
+        "sizeBytes": 294194,
+        "sha256": "4a1b6eb032f87a6d5dc5ad02b25b2ca6e2679a1e9d103db828ac09316cc01d2b",
+        "durationSeconds": 3.335,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "mature_sister__biker",
+      "presetId": "mature_sister",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "mature_sister__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__biker.zip",
+      "sizeBytes": 4715371,
+      "sha256": "a03c89aa693e6be372d9912f48358e4be87d927a7639d32941e3a802d1a30a4e",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 63.515,
+      "preview": {
+        "fileName": "mature_sister__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/mature_sister__biker__preview.wav",
+        "sizeBytes": 229370,
+        "sha256": "3c27e652429ac473b06cd5383a5c464e5600f16e3807bf311c7a062e83e35ad0",
+        "durationSeconds": 2.6,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__teenangst",
+      "presetId": "bright_boy",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "bright_boy__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__teenangst.zip",
+      "sizeBytes": 4264977,
+      "sha256": "fb38c718dee815270b2cdec424142c624ab3d70d0007b1625c242cf275d0f5ba",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 56.09,
+      "preview": {
+        "fileName": "bright_boy__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__teenangst__preview.wav",
+        "sizeBytes": 207758,
+        "sha256": "0358e65563f1cef199b36a109db449da925648a8a88f874f930c790c7503cc6c",
+        "durationSeconds": 2.355,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__producer",
+      "presetId": "bright_boy",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "bright_boy__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__producer.zip",
+      "sizeBytes": 5063322,
+      "sha256": "0953aa5eab1170790c238b966de1fec40731e545f755a8e562ad5d8328c33307",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 65.87,
+      "preview": {
+        "fileName": "bright_boy__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__producer__preview.wav",
+        "sizeBytes": 273908,
+        "sha256": "667aa339bdfb1fdec3a1ec0abf42055762996ff367a718ac2c145d57603c0a81",
+        "durationSeconds": 3.105,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__gambler",
+      "presetId": "bright_boy",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "bright_boy__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__gambler.zip",
+      "sizeBytes": 5507704,
+      "sha256": "9a8dc97b9c09a427200644fa72635571c1428b76b2acc56153007f5fecd317a1",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 71.535,
+      "preview": {
+        "fileName": "bright_boy__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__gambler__preview.wav",
+        "sizeBytes": 310070,
+        "sha256": "fbc6a4bd3af06e09e716bc886a8070d3a3347ad7a9fdb631ae127566c4a0106c",
+        "durationSeconds": 3.515,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__mechanic",
+      "presetId": "bright_boy",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "bright_boy__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__mechanic.zip",
+      "sizeBytes": 5517878,
+      "sha256": "a744dc536d322c8e394b169d5cf54ae3dfc0d9756f7f9438de5d0c20a8c945e8",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 71.99,
+      "preview": {
+        "fileName": "bright_boy__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__mechanic__preview.wav",
+        "sizeBytes": 339176,
+        "sha256": "cb082c92baf1a2022a64da3b1bb00cf571d2bee19df9a47e3022aa374c39d027",
+        "durationSeconds": 3.845,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__manager",
+      "presetId": "bright_boy",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "bright_boy__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__manager.zip",
+      "sizeBytes": 4347195,
+      "sha256": "2c28e7992da24817a3be2205eb874a78c2d28b27e599e7161ed59c84a82214ef",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 56.65,
+      "preview": {
+        "fileName": "bright_boy__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__manager__preview.wav",
+        "sizeBytes": 261560,
+        "sha256": "8f15ac33360e0a29f98a7b25708d216494ec18823777ebb3d87e9a5dec040a17",
+        "durationSeconds": 2.965,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__coach",
+      "presetId": "bright_boy",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "bright_boy__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__coach.zip",
+      "sizeBytes": 4717997,
+      "sha256": "465e5614baeb6600f8501c10668304c05c9705cb820364382deeb1bec0966289",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 61.355,
+      "preview": {
+        "fileName": "bright_boy__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__coach__preview.wav",
+        "sizeBytes": 239510,
+        "sha256": "d15480cb87704a54e071c4800ce829d838fd00c4d2f04933679f566b387ee1e0",
+        "durationSeconds": 2.715,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__namvet",
+      "presetId": "bright_boy",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "bright_boy__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__namvet.zip",
+      "sizeBytes": 4552468,
+      "sha256": "851ce2d4ccb8616c24399fe9f2c1a6b6fed54efbdfa9d0b04d4658874a588d51",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 59.59,
+      "preview": {
+        "fileName": "bright_boy__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__namvet__preview.wav",
+        "sizeBytes": 238628,
+        "sha256": "cb5ea30faf10581d133f8f47735ffcd59090a788065be376b7552715c1e331da",
+        "durationSeconds": 2.705,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "bright_boy__biker",
+      "presetId": "bright_boy",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "bright_boy__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__biker.zip",
+      "sizeBytes": 3992343,
+      "sha256": "0d9bc34d32f4a93b04922ecaa5049b10ddd40ba799102660f4910aba58ee6cd7",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 51.91,
+      "preview": {
+        "fileName": "bright_boy__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/bright_boy__biker__preview.wav",
+        "sizeBytes": 210404,
+        "sha256": "cdd2831d04b909bce527146315501b0aacd394e44fa8352083ea2e7b21f95ea9",
+        "durationSeconds": 2.385,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__teenangst",
+      "presetId": "fresh_youth",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "fresh_youth__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__teenangst.zip",
+      "sizeBytes": 4340847,
+      "sha256": "e477efed8af3f4114ccc4868fc4e1c59d26284ef18a149a07d8fae642f5a35ef",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 57.44,
+      "preview": {
+        "fileName": "fresh_youth__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__teenangst__preview.wav",
+        "sizeBytes": 178652,
+        "sha256": "c8c78edbc91ab8489204db5394786d928a261b02ba68e1669184bb064d602f7b",
+        "durationSeconds": 2.025,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__producer",
+      "presetId": "fresh_youth",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "fresh_youth__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__producer.zip",
+      "sizeBytes": 5243393,
+      "sha256": "76ed061bed6b7e906675647aec4e69ef629f898298b4a47b16e906b9eeed7e72",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 67.57,
+      "preview": {
+        "fileName": "fresh_youth__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__producer__preview.wav",
+        "sizeBytes": 254944,
+        "sha256": "7fbda6ec4bcb643b27521e709aa66cef6d9d3f850815d0c47a7c38537b72cb95",
+        "durationSeconds": 2.89,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__gambler",
+      "presetId": "fresh_youth",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "fresh_youth__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__gambler.zip",
+      "sizeBytes": 5611442,
+      "sha256": "2a7bca47d2e5d822181eaf6b316aab6c4782c6066ed58cb1c0707a2e566290ea",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 72.07,
+      "preview": {
+        "fileName": "fresh_youth__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__gambler__preview.wav",
+        "sizeBytes": 325946,
+        "sha256": "162e7047ba941ffe1737bb6e8ee2b2158e712c961242bacf5e411661358fd5f7",
+        "durationSeconds": 3.695,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__mechanic",
+      "presetId": "fresh_youth",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "fresh_youth__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__mechanic.zip",
+      "sizeBytes": 5702492,
+      "sha256": "7ee2e21ae48a1a82e7c3a836ca6840f23523a085b25bc2cec5e4018ee46d7048",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 73.99,
+      "preview": {
+        "fileName": "fresh_youth__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__mechanic__preview.wav",
+        "sizeBytes": 341822,
+        "sha256": "c359dd92d9ca101871c1ba1900a37f77251c9fe692bfc81a52323c0580c00bf4",
+        "durationSeconds": 3.875,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__manager",
+      "presetId": "fresh_youth",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "fresh_youth__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__manager.zip",
+      "sizeBytes": 4459397,
+      "sha256": "32249d177e771b5523a63fcc534830bca87a6ac09f7c700828549a4788858ed7",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 58.53,
+      "preview": {
+        "fileName": "fresh_youth__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__manager__preview.wav",
+        "sizeBytes": 254504,
+        "sha256": "3d495e331af0b50a486d3cb07bbb87774099a5775eea81e57046a850fd75758b",
+        "durationSeconds": 2.885,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__coach",
+      "presetId": "fresh_youth",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "fresh_youth__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__coach.zip",
+      "sizeBytes": 4915383,
+      "sha256": "9efb982093b37d6c2034efb78afbea316457402c2b88bea4d401e4d965deb352",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 64.555,
+      "preview": {
+        "fileName": "fresh_youth__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__coach__preview.wav",
+        "sizeBytes": 229808,
+        "sha256": "649dc47aaf530bb00e8c34efd0826c2e4753ecf6646a48f664b194131a1a6aba",
+        "durationSeconds": 2.605,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__namvet",
+      "presetId": "fresh_youth",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "fresh_youth__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__namvet.zip",
+      "sizeBytes": 4572705,
+      "sha256": "df93a356bd7ad1faf8bea2c913f98d35206773724d1b63c0e3e390b4c37c69da",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 59.9,
+      "preview": {
+        "fileName": "fresh_youth__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__namvet__preview.wav",
+        "sizeBytes": 236864,
+        "sha256": "e1f7ee32cf0b1f2fb0b68be11f4f9048656b9173bf524bf965fa73d20ce42ca5",
+        "durationSeconds": 2.685,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "fresh_youth__biker",
+      "presetId": "fresh_youth",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "fresh_youth__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__biker.zip",
+      "sizeBytes": 3955746,
+      "sha256": "b963b4a3cf281fd31a72c812dfe52f0572132e0d851c26d37ca716ae2a234f5b",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 51.33,
+      "preview": {
+        "fileName": "fresh_youth__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/fresh_youth__biker__preview.wav",
+        "sizeBytes": 192322,
+        "sha256": "35b69b765834d479750d2d22d1cc3b1e8b99642daf8f35577a22ce0eac9e64a2",
+        "durationSeconds": 2.18,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__teenangst",
+      "presetId": "calm_male",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "calm_male__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__teenangst.zip",
+      "sizeBytes": 4349463,
+      "sha256": "13d4396d28ab64ad35c65db4dd3270eaeb8c33d166b1ba81e23f0358caf1f3e1",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 58.725,
+      "preview": {
+        "fileName": "calm_male__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__teenangst__preview.wav",
+        "sizeBytes": 199820,
+        "sha256": "aa00a03553fa61100a91518b8bb16317b2f5e06da9aec9797cf50399e51e66e7",
+        "durationSeconds": 2.265,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__producer",
+      "presetId": "calm_male",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "calm_male__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__producer.zip",
+      "sizeBytes": 5132434,
+      "sha256": "cb916bf27534ac56d3f50f748cfaaccdfd5473fa7ca275baff72362abf485824",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 67.56,
+      "preview": {
+        "fileName": "calm_male__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__producer__preview.wav",
+        "sizeBytes": 279200,
+        "sha256": "4b57bee98948356a6f7e144ef6c29944ef5d9b05e510b794e360b65cfab2c237",
+        "durationSeconds": 3.165,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__gambler",
+      "presetId": "calm_male",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "calm_male__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__gambler.zip",
+      "sizeBytes": 5599890,
+      "sha256": "2435d2eaea8f7fb2bde4a9a3b5f7cc0ea5bfa6cd11ff3795d2f1ce756f40d95f",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 73.72,
+      "preview": {
+        "fileName": "calm_male__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__gambler__preview.wav",
+        "sizeBytes": 329032,
+        "sha256": "afb91743f954457971051271a8476457b001bec4a9a3b74b9ee213c243644b0e",
+        "durationSeconds": 3.73,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__mechanic",
+      "presetId": "calm_male",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "calm_male__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__mechanic.zip",
+      "sizeBytes": 5431118,
+      "sha256": "d0122b235fa7274182091666372188ec174bfae7b3eb5f8166290106162bf833",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 72.185,
+      "preview": {
+        "fileName": "calm_male__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__mechanic__preview.wav",
+        "sizeBytes": 380188,
+        "sha256": "02c242561bf11af9aafca86a241a94798e1c8162c1d41c3343a260ec50f9b228",
+        "durationSeconds": 4.31,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__manager",
+      "presetId": "calm_male",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "calm_male__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__manager.zip",
+      "sizeBytes": 4386994,
+      "sha256": "3bba8c9fa85bee78e7785af046589154e7e8e9996080a5fbd8c0839d2494a41a",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 59.71,
+      "preview": {
+        "fileName": "calm_male__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__manager__preview.wav",
+        "sizeBytes": 258032,
+        "sha256": "0dbb960b4932a91024017c3cff671b853193c6c816f6b91320194eb907c854d4",
+        "durationSeconds": 2.925,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__coach",
+      "presetId": "calm_male",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "calm_male__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__coach.zip",
+      "sizeBytes": 4959730,
+      "sha256": "4cba41e95ca5b0c5ed654cd89642b9fff0ba44b69862e5cc6412853e6c705fd5",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 66.435,
+      "preview": {
+        "fileName": "calm_male__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__coach__preview.wav",
+        "sizeBytes": 247006,
+        "sha256": "bdfe5e9ecebe3b10bfdb80b29ec2a093f1bf5e963b433a8950acbf50ee1b9710",
+        "durationSeconds": 2.8,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__namvet",
+      "presetId": "calm_male",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "calm_male__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__namvet.zip",
+      "sizeBytes": 4575231,
+      "sha256": "f95cdf41ad82fda37a638f3e3e2dd2768b77877a735316da5d7afcea6f9993ad",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 61.41,
+      "preview": {
+        "fileName": "calm_male__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__namvet__preview.wav",
+        "sizeBytes": 258472,
+        "sha256": "1bfda7059ccaa85845d2425ec06cb7a8ecd37e0315124d035b218ef560289882",
+        "durationSeconds": 2.93,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "calm_male__biker",
+      "presetId": "calm_male",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "calm_male__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__biker.zip",
+      "sizeBytes": 3865767,
+      "sha256": "5d11c05f6aa36ce4013a2d85a525993986a464febe1f9681cb2c9b68abae8653",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 51.085,
+      "preview": {
+        "fileName": "calm_male__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/calm_male__biker__preview.wav",
+        "sizeBytes": 207758,
+        "sha256": "a7ab3a7bbae36769cb6acac89f67179636b42f422ecbf8c79007c1cba77ffdce",
+        "durationSeconds": 2.355,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__teenangst",
+      "presetId": "neutral_voice",
+      "survivor": "teenangst",
+      "voiceFolder": "teengirl",
+      "fileName": "neutral_voice__teenangst.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__teenangst.zip",
+      "sizeBytes": 4310171,
+      "sha256": "39fdeeb92b0e345d8d187fe2b6165fbbf22ec2094d3077a4ebeb56b0f76e8247",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 57.51,
+      "preview": {
+        "fileName": "neutral_voice__teenangst__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__teenangst__preview.wav",
+        "sizeBytes": 195410,
+        "sha256": "26238c27e28dbe719a345e655fb2615a16f08ebed6fd591c7e1ea09f4e97ae94",
+        "durationSeconds": 2.215,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__producer",
+      "presetId": "neutral_voice",
+      "survivor": "producer",
+      "voiceFolder": "producer",
+      "fileName": "neutral_voice__producer.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__producer.zip",
+      "sizeBytes": 5357485,
+      "sha256": "632564c918405f072fd6a0633580180479c75b7e10cbb04303e8b53fc7bd9867",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 71.18,
+      "preview": {
+        "fileName": "neutral_voice__producer__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__producer__preview.wav",
+        "sizeBytes": 281846,
+        "sha256": "a489f945d89f45a46c0ecf3efa2ce6796cd5676cf2b5a8328f0797bdd1fd9017",
+        "durationSeconds": 3.195,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__gambler",
+      "presetId": "neutral_voice",
+      "survivor": "gambler",
+      "voiceFolder": "gambler",
+      "fileName": "neutral_voice__gambler.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__gambler.zip",
+      "sizeBytes": 5691716,
+      "sha256": "30ca729dfdbeee7b10ac02a1dd4e5409b63ac56bb3a8a625d30f4bd70bd75340",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 74.205,
+      "preview": {
+        "fileName": "neutral_voice__gambler__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__gambler__preview.wav",
+        "sizeBytes": 354170,
+        "sha256": "546194bc67849f9b35a009a5baea76279270c95a0147045763f30d52ce13f2f8",
+        "durationSeconds": 4.015,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah03.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__mechanic",
+      "presetId": "neutral_voice",
+      "survivor": "mechanic",
+      "voiceFolder": "mechanic",
+      "fileName": "neutral_voice__mechanic.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__mechanic.zip",
+      "sizeBytes": 5653870,
+      "sha256": "af853a707fca8c76af7784e4c4a8b4e38602f7c5fa96ead2e6d099af4a2d197b",
+      "clipCount": 60,
+      "vdatClipCount": 59,
+      "totalDurationSeconds": 74.56,
+      "preview": {
+        "fileName": "neutral_voice__mechanic__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__mechanic__preview.wav",
+        "sizeBytes": 385480,
+        "sha256": "f2ab2eeefcac26d8493805f6766bdc552e0ae7ffb380ab94e6b96ed358981ce2",
+        "durationSeconds": 4.37,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__manager",
+      "presetId": "neutral_voice",
+      "survivor": "manager",
+      "voiceFolder": "manager",
+      "fileName": "neutral_voice__manager.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__manager.zip",
+      "sizeBytes": 4502395,
+      "sha256": "86a843c79011ef1051a438019d4ee890e07338b66cdaf22e4492ceddcc029f0f",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 59.54,
+      "preview": {
+        "fileName": "neutral_voice__manager__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__manager__preview.wav",
+        "sizeBytes": 266852,
+        "sha256": "30a62181c185f09a799d185f61b5e443342e0819bfd4487dc1f78bd81235c908",
+        "durationSeconds": 3.025,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah01.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__coach",
+      "presetId": "neutral_voice",
+      "survivor": "coach",
+      "voiceFolder": "coach",
+      "fileName": "neutral_voice__coach.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__coach.zip",
+      "sizeBytes": 4852627,
+      "sha256": "87ec1e36d962291f195bde3e2ed1babbfbec9854df337d55879374b965fa7d0c",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 64.695,
+      "preview": {
+        "fileName": "neutral_voice__coach__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__coach__preview.wav",
+        "sizeBytes": 235982,
+        "sha256": "98f65536d8099f06cb0981de4d2cbdcabcfd7124985287e8aeb04fe348159940",
+        "durationSeconds": 2.675,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah02.wav",
+          "reloading03.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__namvet",
+      "presetId": "neutral_voice",
+      "survivor": "namvet",
+      "voiceFolder": "namvet",
+      "fileName": "neutral_voice__namvet.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__namvet.zip",
+      "sizeBytes": 4592049,
+      "sha256": "6ed48f0b47fe4f42b54baced7126c3735c23e794ea5444f66ab6e07c1769b718",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 61.62,
+      "preview": {
+        "fileName": "neutral_voice__namvet__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__namvet__preview.wav",
+        "sizeBytes": 262882,
+        "sha256": "36cd6cab41a527d017b9b0d1620da27886a9a1a22292deb8ffcf0b091335f548",
+        "durationSeconds": 2.98,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah05.wav",
+          "reloading02.wav"
+        ]
+      }
+    },
+    {
+      "packId": "neutral_voice__biker",
+      "presetId": "neutral_voice",
+      "survivor": "biker",
+      "voiceFolder": "biker",
+      "fileName": "neutral_voice__biker.zip",
+      "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__biker.zip",
+      "sizeBytes": 3989098,
+      "sha256": "ef6cd3e59ca4c3309f38e82dab1faf23e4c7ffdc2666d72811e33ebe318139ec",
+      "clipCount": 60,
+      "vdatClipCount": 60,
+      "totalDurationSeconds": 52.43,
+      "preview": {
+        "fileName": "neutral_voice__biker__preview.wav",
+        "downloadUrl": "https://github.com/rinchan-hoshino/manikin/releases/download/voice-packs-v1/neutral_voice__biker__preview.wav",
+        "sizeBytes": 191440,
+        "sha256": "85be4bb846e385aa90a3d2c15f837c93d5ee06f94aa156a129425452ee015850",
+        "durationSeconds": 2.17,
+        "sourceClips": [
+          "warntank01.wav",
+          "hurrah04.wav",
+          "reloading01.wav"
+        ]
+      }
+    }
+  ]
+}

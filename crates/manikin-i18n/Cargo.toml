@@ -1,0 +1,11 @@
+[package]
+name = "manikin-i18n"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Compile-time exhaustive 4-language (en, zh-CN, zh-TW, ja) localization for Manikin"
+
+[dependencies]
+serde = { workspace = true }

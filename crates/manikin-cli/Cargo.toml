@@ -1,0 +1,26 @@
+[package]
+name = "manikin-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Headless CLI for Manikin: VRChat avatar to Left 4 Dead 2 survivor mod converter"
+
+[lib]
+name = "manikin_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "manikin-cli"
+path = "src/main.rs"
+
+[dependencies]
+manikin-core = { path = "../manikin-core" }
+manikin-i18n = { path = "../manikin-i18n" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+glam = { workspace = true }
+zip = { workspace = true }

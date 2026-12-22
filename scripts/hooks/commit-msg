@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+COMMIT_MSG_FILE="${1:-}"
+if [[ -z "$COMMIT_MSG_FILE" || ! -f "$COMMIT_MSG_FILE" ]]; then
+  echo "[commit-msg] ERROR: Missing commit message file argument." >&2
+  exit 1
+fi
+
+python3 - "$COMMIT_MSG_FILE" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+with open(path, "r", encoding="utf-8", errors="strict") as f:
+    raw_lines = f.readlines()
+
+# Strip comment lines and git scissor cut section
+lines = []
+for line in raw_lines:
+    if line.startswith("# ------------------------ >8 ------------------------"):
+        break
+    if line.startswith("#"):
+        continue
+    lines.append(line.rstrip("\r\n"))
+
+# Trim leading/trailing blank lines
+while lines and not lines[0].strip():
+    lines.pop(0)
+while lines and not lines[-1].strip():
+    lines.pop()
+
+if not lines:
+    print("[commit-msg] ERROR: Commit message cannot be empty.", file=sys.stderr)
+    sys.exit(1)
+
+header = lines[0]
+body_and_all = "\n".join(lines)
+
+# Allow automated merge commits
+if header.startswith("Merge "):
+    sys.exit(0)
+
+header_re = re.compile(
+    r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: [a-zA-Z0-9].+"
+)
+if not header_re.match(header):
+    print(
+        "[commit-msg] ERROR: Commit header must follow Conventional Commits (pure English):\n"
+        "  <type>(<optional-scope>): <english description>\n"
+        "  Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert\n"
+        f"  Got: {header}",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
+cjk_re = re.compile(r"[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]")
+if cjk_re.search(body_and_all):
+    print(
+        "[commit-msg] ERROR: Commit messages must be written in pure English (no CJK characters allowed).",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
+ai_trailer_re = re.compile(
+    r"(?im)^(co-authored-by:.*\b(claude|anthropic|openai|chatgpt|gpt-?\d|gemini|copilot|cursor|aider|devin|bot)\b|generated (with|by)\b)"
+)
+if ai_trailer_re.search(body_and_all):
+    print(
+        "[commit-msg] ERROR: AI co-author or generator trailers are forbidden in commit messages.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+PY

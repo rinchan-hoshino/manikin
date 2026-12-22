@@ -1,0 +1,67 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Manikin
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the details below so we can reproduce and fix it quickly.
+  - type: input
+    id: version
+    attributes:
+      label: Manikin Version
+      description: Version shown in the title bar or `manikin-cli --version`
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 x64
+        - Windows 10 x64
+        - macOS (development build)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Assembly / Retargeting (3P or 1P)
+        - Preview3D Viewport / Animations / Physics
+        - Portrait Workshop (VGUI)
+        - Voice Conversion / Custom Voice Folder
+        - Unity Bridge / Auto-Bake
+        - Export / VPK / L4D2 Addon Conflict
+        - CLI (`manikin-cli`)
+        - Auto-Updater / Packaging
+        - Localization / UI Layout
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Unity project or `.manikin.zip` bundle
+        2. Select survivor ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build Log / Environment Doctor Output
+      description: Paste relevant lines from the Export panel Build Log or `manikin-cli env` (redact any personal paths if desired).
+      render: text

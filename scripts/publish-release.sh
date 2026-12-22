@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH="$HOME/.dotnet:/usr/local/share/dotnet:/opt/homebrew/bin:$PATH"
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -23,18 +23,28 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# 1. Extract <Version> from Directory.Build.props
-VERSION="$(sed -n 's|.*<Version>\([^<]*\)</Version>.*|\1|p' "$REPO_ROOT/Directory.Build.props" | head -n 1 | tr -d '[:space:]')"
+# 1. Extract workspace package version from Cargo.toml
+VERSION="$(awk '
+  /^\[workspace\.package\]/ { in_sec=1; next }
+  /^\[/ { in_sec=0 }
+  in_sec && /^version[[:space:]]*=/ {
+    gsub(/.*=[[:space:]]*"|".*/, "", $0)
+    print $0
+    exit
+  }
+' "$REPO_ROOT/Cargo.toml" | tr -d '[:space:]')"
+
 if [[ -z "$VERSION" ]]; then
-  echo "[publish-release] ERROR: Could not parse <Version> from Directory.Build.props" >&2
+  echo "[publish-release] ERROR: Could not parse [workspace.package] version from Cargo.toml" >&2
   exit 1
 fi
 TAG="v${VERSION}"
 
-# 2. Run full test suite locally before packaging (zero GitHub Actions)
+# 2. Run full Rust workspace test suite locally before packaging (zero GitHub Actions)
+cd "$REPO_ROOT"
 if [[ "$SKIP_TESTS" -eq 0 ]]; then
-  echo "[publish-release] Running dotnet test Manikin.sln..."
-  dotnet test "$REPO_ROOT/Manikin.sln" -c Release --nologo
+  echo "[publish-release] Running cargo test --workspace..."
+  cargo test --workspace
 fi
 
 # 3. Build unified release archive dist/Manikin.zip + dist/SHA256SUMS.txt
@@ -58,7 +68,7 @@ fi
 echo "[publish-release] Prepared ${TAG}: Manikin.zip (${SIZE} bytes, sha256=${SHA256})"
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
-  echo "[publish-release] --dry-run enabled; skipping gh release upload and optional legacy hook."
+  echo "[publish-release] --dry-run enabled; skipping gh release upload."
   exit 0
 fi
 
@@ -68,7 +78,6 @@ if ! command -v gh >/dev/null 2>&1; then
   exit 1
 fi
 
-cd "$REPO_ROOT"
 if gh release view "$TAG" >/dev/null 2>&1; then
   echo "[publish-release] Release ${TAG} already exists; uploading assets with --clobber..."
   gh release upload "$TAG" "$OUT_ZIP" "$SUMS_TXT" --clobber
@@ -82,22 +91,6 @@ else
     gh release create "$TAG" "$OUT_ZIP" "$SUMS_TXT" \
       --title "Manikin ${TAG}" \
       --generate-notes
-  fi
-fi
-
-# 5. Optional local-only legacy mirror hook during transition (never hardcoded in repo)
-if [[ -n "${MANIKIN_LEGACY_PUBLISH_HOOK:-}" ]]; then
-  if [[ -x "$MANIKIN_LEGACY_PUBLISH_HOOK" ]]; then
-    echo "[publish-release] Invoking external legacy publish hook..."
-    MANIKIN_RELEASE_VERSION="$VERSION" \
-    MANIKIN_RELEASE_TAG="$TAG" \
-    MANIKIN_RELEASE_ZIP="$OUT_ZIP" \
-    MANIKIN_RELEASE_SUMS="$SUMS_TXT" \
-    MANIKIN_RELEASE_SHA256="$SHA256" \
-    MANIKIN_RELEASE_SIZE="$SIZE" \
-      "$MANIKIN_LEGACY_PUBLISH_HOOK"
-  else
-    echo "[publish-release] WARNING: MANIKIN_LEGACY_PUBLISH_HOOK is set but not executable: $MANIKIN_LEGACY_PUBLISH_HOOK" >&2
   fi
 fi
 

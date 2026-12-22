@@ -1,0 +1,38 @@
+[package]
+name = "manikin-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Native Rust desktop workbench and wgpu 3D viewport for Manikin"
+
+[lib]
+name = "manikin_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "Manikin"
+path = "src/main.rs"
+
+[dependencies]
+manikin-cli = { path = "../manikin-cli" }
+manikin-core = { path = "../manikin-core" }
+manikin-i18n = { path = "../manikin-i18n" }
+bytemuck = { version = "1", features = ["derive"] }
+eframe = { version = "0.29", default-features = false, features = ["wgpu", "default_fonts"] }
+egui = "0.29"
+glam = { workspace = true }
+image = { workspace = true }
+rfd = "0.15"
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wgpu = { version = "22", default-features = false, features = ["dx12"] }
+windows = { version = "0.58", features = [
+    "Win32_Media_Audio",
+    "Win32_Networking_WinHttp",
+    "Win32_System_Console",
+] }

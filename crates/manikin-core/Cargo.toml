@@ -1,0 +1,24 @@
+[package]
+name = "manikin-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Native Rust core engine for converting VRChat avatars to Left 4 Dead 2 survivor mods"
+
+[dependencies]
+manikin-i18n = { path = "../manikin-i18n" }
+glam = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+regex = { workspace = true }
+crc32fast = { workspace = true }
+flate2 = { workspace = true }
+thiserror = { workspace = true }
+once_cell = { workspace = true }
+byteorder = { workspace = true }
+sha2 = { workspace = true }
+symphonia = { workspace = true }
+zip = { workspace = true }
